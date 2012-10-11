@@ -8,7 +8,8 @@ The NextConc method of the XtcObj takes a slice of bools and returns a slice of 
 
 In this case, each channel is passed to another function that runs in a separate gorutine. The results are later collected and printed by the main function.
 
-
+You need the xdrfile library from [Gromacs](www.gromacs.org) in order to compile this example. 
+When compiling, you also need to give the compilation tag "gromacs" to the go toolchain.
 
 ```go
 package main
