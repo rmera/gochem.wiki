@@ -7,7 +7,7 @@ Some simple programs are provided, with an explanation, to illustrate the usage 
 
 [Principal component analysis on the moment of inertia tensor of a molecule.](https://github.com/rmera/gochem/wiki/Principal-component-analysis)
 
-[Parallel (actually,  concurrent) trajectory reading.](https://github.com/rmera/gochem/wiki/Parallel-trajectory-reading)
+[Parallel (actually,  concurrent) trajectory processing.](https://github.com/rmera/gochem/wiki/Parallel-trajectory-reading)
 
 #Documentation
 The types, functions, etc. of gochem can be found in the corresponding [GoPkgDoc](http://go.pkgdoc.org) page:
