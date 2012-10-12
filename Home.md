@@ -6,6 +6,16 @@ Gochem contains contributions from Prof. Verónica Jimenez C. (Universidad de Co
 
 _The developer dedicates his effort to the long life of the Ven. Khenpo Phuntzok Tenzin Rinpoche._
 
+#Installation.
+After you have installed the Go toolchain and set up the environment variables ([instructions here](http://golang.org/doc/install)), you can install gochem by simply typing the following on a terminal:
+
+**go get github.com/rmera/gochem**
+
+Notice that you also need to have git and mercurial installed on your machine (mercurial is required by the [Plotinum](http://code.google.com/p/plotinum/) library).
+
+
+
+
 # Example programs.
 Some simple programs are provided, with an explanation, to illustrate the usage of gochem.
 
