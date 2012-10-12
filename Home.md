@@ -11,7 +11,7 @@ Some simple programs are provided, with an explanation, to illustrate the usage 
 
 [Superimposing two structures.](https://github.com/rmera/gochem/wiki/Super)
 
-[analysis on the moment of inertia tensor of a molecule.](https://github.com/rmera/gochem/wiki/Moment-tensor-analysis)
+[Analysis on the moment of inertia tensor of a molecule.](https://github.com/rmera/gochem/wiki/Moment-tensor-analysis)
 
 [Parallel (actually,  concurrent) trajectory processing.](https://github.com/rmera/gochem/wiki/Parallel-trajectory-reading)
 
