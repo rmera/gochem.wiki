@@ -6,7 +6,7 @@ For a Quick&Dirty(tm), throw-away program, most errors can just be ignored, so w
 
 If the function Super is called with one or two empty atom lists it will attempt to use the whole corresponding molecules and return an error if the atom numbers of both structures don't match.
 
-Note that the program can be made to handle non-protein molecules just by changing the criteria to include indexes in superlist, and perhaps using XyzRead/XyzWrite instead of their PDB counterparts. The Super function is, thus, general and flexible. Note that it doesnt perform any protein sequence alignment. The addition of a protein superimposing function that does is expected to happen at some point.
+Note that the program can be made to handle non-protein molecules just by changing the criteria to include indexes in superlist, and perhaps using XyzRead/XyzWrite instead of their PDB counterparts. The Super function is, thus, general and flexible. Note that it doesnt perform any protein sequence alignment, and will fail if the two proteins have a different number of residues. The addition of a specific protein superimposing function that does sequence alignment is expected to happen at some point.
 
 
 
