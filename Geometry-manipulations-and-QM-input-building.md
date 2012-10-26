@@ -2,7 +2,7 @@ The Following program reads an XYZ file, which name has been passed as an argume
 
 The program rotates the atoms by several angles (also hardcoded for simplicity), writing a new XYZ and preparing an ORCA single-point energy calculation for each angle of rotation. Note that in order to run the energy calculations you need the ORCA software version 2.9, which you can obtain from their developers [here](http://www.mpibac.mpg.de/bac/logins/neese/description.php). 
 
-Note that the calculation settings are defined once and used as many times as needed. In setting the inputs, it is possible to go with the defaults to a rather large degree. In this case we have made some changes (the default is a BP86/def2-SVP single-point calculation using the RI approximation and Grimme _et al._ [D3 dispersion correction](http://toc.uni-muenster.de/DFTD3/)). 
+Note that the calculation settings are defined once and used as many times as needed. In setting the inputs, it is possible to go with the defaults to a rather large degree. In this case we have made some changes, and  made the density functional explicit (the default is a revPBE/def2-SVP single-point calculation using the RI approximation and Grimme _et al._ [D3 dispersion correction](http://toc.uni-muenster.de/DFTD3/)). 
 
 Note that the RI approximation is activated automatically when an auxiliary basis set is defined.
 
