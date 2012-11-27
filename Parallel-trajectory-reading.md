@@ -1,4 +1,4 @@
-The following program illustrates the concurrent processing of a [Gromacs](www.gromacs.org) xtc trajectory.
+The following program illustrates the concurrent processing of a [Gromacs](http://www.gromacs.org) xtc trajectory.
 Although it uses directly the XtcObj, it only accesses the functions exposed in the Traj interface, so it could be used to process in parallel any trajectory in a supported format (at this point only multiPDB and xtc). 
 
 The Go programing language makes simple to use concurrency, and gochem allows the user to take advantage of this (see the appropriate section of [Effective Go](http://golang.org/doc/effective_go.html#concurrency)). Trajectories can of course also be read in a normal, serial way.
@@ -8,7 +8,7 @@ The NextConc method of the XtcObj takes a slice of bools and returns a slice of 
 
 In this case, each channel is passed to another function that runs in a separate gorutine. The results are later collected and printed by the main function.
 
-You need the xdrfile library from [Gromacs](www.gromacs.org) in order to compile this example. 
+You need the xdrfile library from [Gromacs](http://www.gromacs.org) in order to compile this example. 
 When compiling, you also need to give the compilation tag "gromacs" to the go toolchain.
 
 ```go
