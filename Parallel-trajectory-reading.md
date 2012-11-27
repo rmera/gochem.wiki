@@ -4,7 +4,7 @@ Although it uses directly the XtcObj, it only accesses the functions exposed in 
 The Go programing language makes simple to use concurrency, and gochem allows the user to take advantage of this (see the appropriate section of [Effective Go](http://golang.org/doc/effective_go.html#concurrency)). Trajectories can of course also be read in a normal, serial way.
 
 
-The NextConc method of the XtcObj takes a slice of bools and returns a slice of as many channels as elements input slice has. Each of this channels will receive a matrix.DenseMatrix object (see [gomatrix](www.github.com/skelterjohn/go.matrix)) with the coordinates of the corresponding frame, if the corresponding bool is true, or a channel that will receive nil if the corresponding bool is false (the corresponding frame will be discarded). These frames will be read in parallel by NextConc.
+The NextConc method of the XtcObj takes a slice of bools and returns a slice of as many channels as elements input slice has. Each of this channels will receive a matrix.DenseMatrix object (see [gomatrix](http://www.github.com/skelterjohn/go.matrix)) with the coordinates of the corresponding frame, if the corresponding bool is true, or a channel that will receive nil if the corresponding bool is false (the corresponding frame will be discarded). These frames will be read in parallel by NextConc.
 
 In this case, each channel is passed to another function that runs in a separate gorutine. The results are later collected and printed by the main function.
 
