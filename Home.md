@@ -28,9 +28,9 @@ Some simple programs are provided, with an explanation, to illustrate the usage 
 [Geometry manipulation and QM-calculations input building.](https://github.com/rmera/gochem/wiki/Geometry-manipulations-and-QM-input-building)
 
 #Documentation
-The types, functions, etc. of gochem can be found in the corresponding [GoPkgDoc](http://go.pkgdoc.org) page:
+The types, functions, etc. of gochem can be found in the corresponding [GoDoc](http://godoc.org) page:
 
-[Gochem at GoPkgdoc](http://go.pkgdoc.org/github.com/rmera/gochem)
+[Gochem at GoDoc](http://godoc.org/github.com/rmera/gochem)
 
 
 
