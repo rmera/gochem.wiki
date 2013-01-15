@@ -4,8 +4,6 @@ The program rotates the atoms by several angles (also hardcoded for simplicity),
 
 Note that the calculation settings are defined once and used as many times as needed. In setting the inputs, it is possible to go with the defaults to a rather large degree. In this case we have made some changes, and  made the density functional explicit (the default is a revPBE/def2-SVP single-point calculation using the RI approximation and Grimme _et al._ [D3 dispersion correction](http://toc.uni-muenster.de/DFTD3/)). 
 
-Note that the RI approximation is activated automatically when an auxiliary basis set is defined.
-
 The reference for the methods and the basis sets used in this example can be found in the [ORCA manual](http://www.mpibac.mpg.de/bac/logins/neese/description.php).
 
 Note: Gochem can now also use [Mopac](http://openmopac.net/) for semiempirical calculations.
@@ -36,7 +34,7 @@ func main() {
 	calc.Method = "revPBE"
 	calc.Dielectric = 4
 	calc.Basis = "def2-TZVPP"
-	calc.AuxBasis = "def2-TZVPP/J" //RI approximation (See explanation above).
+	calc.RI = true //RI approximation.
 	calc.Disperssion = "D3" // D3 dispersion correction (link in the explanation above).
 	orca := chem.MakeOrcaRunner()
 	//Now we play with a bond and make orca inputs
