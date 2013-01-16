@@ -58,7 +58,7 @@ func main() {
 		if err := orca.BuildInput(mol, mol.Coords[0], calc); err != nil {
 			panic(err.Error())
 		}
-		chem.XyzWrite(mol, 0, fmt.Sprintf("angle%1.1f.xyz", angle))
+		chem.XyzWrite(mol, mol.Coords[0], fmt.Sprintf("angle%1.1f.xyz", angle))
 	}
 }
 ```
