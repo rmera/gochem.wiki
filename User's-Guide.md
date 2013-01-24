@@ -36,8 +36,8 @@ molecules.
 The library's core are a few go _interfaces_
 
 
-* The **Ref** interface. It contains the information about the atoms in a systems, except for coordinates.
-* The **Traj** interface. It contains the coordinates for all the states of the atoms of a system. The coordinates for each state are implemented as a [go.matrix](https://github.com/skelterjohn/go.matrix) [matrix.DenseMatrix](http://godoc.org/github.com/skelterjohn/go.matrix#DenseMatrix)
+* The **chem.Ref** (or simply **Ref**) interface. Contains the information about the atoms in a systems, except for coordinates.
+* The **chem.Traj** (or **Traj**) interface. Contains the coordinates for all the states of the atoms of a system. The coordinates for each state are implemented as a [go.matrix](https://github.com/skelterjohn/go.matrix) [matrix.DenseMatrix](http://godoc.org/github.com/skelterjohn/go.matrix#DenseMatrix)
 
 
 The most important concrete implementation of Ref and Traj is the type **Molecule**. Molecule is the type you obtain when you read a PDB or an XYZ file into gochem. Appart from implementing the Ref and Traj interfaces, it contains information about the b-factors of a molecule (information present in a PDB file).
