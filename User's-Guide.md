@@ -113,8 +113,8 @@ molecule.Coords[0]:=chem.SetCoords(molecule.Coords[0],coords2transform,indexes) 
 
 ```
 
-Note that the coordinates of molecule are ```molecule.Coords[0]``` (or ```mol.Coords[0]``` in the main example).
-the ```0``` index means that we are taking the coordinates from the first state of the molecule.
+Note that the coordinates of the system are ```molecule.Coords[0]``` (or ```mol.Coords[0]``` in the main example).
+The ```0``` index means that we are taking the coordinates from the first state of the system.
 
 
 ##Second example workflow.
