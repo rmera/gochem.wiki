@@ -119,4 +119,51 @@ The ```0``` index means that we are taking the coordinates from the first state 
 
 ##Second example workflow.
 
-**Under construction**
+In the second example workflow we use a **Ref** interface to select atoms. Since everything except for the coordinates is stored in a **Ref** interface, we need it to decide which atoms we need to select (for instance, in order to use the **chem.SomeRows** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
+
+```go
+
+import (
+        "fmt"
+        "github.com/rmera/gochem"
+)
+
+func main() {
+        mol, err := chem.PdbRead("2c9v.pdb", true)
+        if err != nil {
+                panic(err.Error())
+        }
+        //Use the reference to get the residue indexes for all histidine residues.
+        //This is the function written below.
+        ResSelected := SelectResidue(mol, "HIS")
+        fmt.Println("The histidines in this proteins are residues number:", ResSelected)
+        allowed_chains := []string{"A", "B"}
+        //With the follwing we obtains all atoms that belong to the desired
+        //molecules, in the allowed chains. In this case we allow both chains
+        //(A and B) in the PDB file.
+        HisAtoms := chem.Molecules2Atoms(mol, ResSelected, allowed_chains)
+        //now you can use HisAtoms as indexes for chem.SomeCoords() and follow the first workflow.
+        //I'm too lazy to do it here ;-)
+        fmt.Println("Atom indexes for all histidine atoms:", HisAtoms)
+
+}
+
+//Uses a reference (mol) and a residue name (3-letter code) and returns a list with the ID of those residues in the molecule.
+func SelectResidue(mol chem.Ref, residue string) []int {
+        selected_residues := []int{} //we still dont select anything, so empty slice
+        prevmol := -1                //This is the index of the molecular ID of the last atom read (a meaningless negative number initially)
+        //it helps to make sure we process each molecule only once.
+        for j := 0; j < mol.Len(); j++ {
+                if mol.Atom(j).Molid != prevmol && mol.Atom(j).Molname == residue {
+                        selected_residues = append(selected_residues, mol.Atom(j).Molid) //if the residue match and we have not processed
+                        //this residue before, we add it to the list.
+                }
+                prevmol = mol.Atom(j).Molid
+        }
+        return selected_residues
+}
+
+```
+
+The SelectResidue  function takes a **Ref** interface and a residue name. It returns the ID of all residues with that name in the **Ref**. With this information, the function main calls the gochem function
+**Molecules2Atoms** which takes a list of residue (aka molecule) indexes and returns the indexes of all the atoms belonging to those residues. These indexes can be used, for instance, as an argument to **SomeRows** to obtain the coordinates of the atoms in the desired residues (first example workflow).
