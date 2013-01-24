@@ -28,6 +28,8 @@ Some simple programs are provided, with an explanation, to illustrate the usage 
 [Geometry manipulation and QM-calculations input building.](https://github.com/rmera/gochem/wiki/Geometry-manipulations-and-QM-input-building)
 
 #Documentation
+The [User's guide](https://github.com/rmera/gochem/wiki/User's-Guide) is a work in progress, but it already contains some explanations and examples.
+
 The types, functions, etc. of gochem can be found in the corresponding [GoDoc](http://godoc.org) page:
 
 [Gochem at GoDoc](http://godoc.org/github.com/rmera/gochem)
