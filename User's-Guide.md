@@ -33,10 +33,10 @@ molecules.
 
 #Using the library
 
-The library's core are a few go _interfaces_
+The library's core are the **Atom** type and two go _interfaces_
 
-
-* The **chem.Ref** (or simply **Ref**) interface. Contains the information about the atoms in a systems, except for coordinates.
+* The **chem.Atom**, (or **Atom**) type contains the information about one atom, except for it coordinates. Details [here](http://godoc.org/github.com/rmera/gochem#Atom). 
+* The **chem.Ref** (or **Ref**) interface. Contains and allow access to the **Atom** objects.
 * The **chem.Traj** (or **Traj**) interface. Contains the coordinates for all the states of the atoms of a system. The coordinates for each state are implemented as a [go.matrix](https://github.com/skelterjohn/go.matrix) [matrix.DenseMatrix](http://godoc.org/github.com/skelterjohn/go.matrix#DenseMatrix)
 
 
