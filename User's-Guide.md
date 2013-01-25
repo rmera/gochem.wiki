@@ -60,10 +60,6 @@ The following code shows such a program. In this case, the program modifies the 
 
 ```go
 
-
-
-
-
 package main
 
 import "github.com/rmera/gochem"
@@ -122,6 +118,7 @@ The ```0``` index means that we are taking the coordinates from the first state 
 In the second example workflow we use a **Ref** interface to select atoms. Since everything except for the coordinates is stored in a **Ref** interface, we need it to decide which atoms we need to select (for instance, in order to use the **chem.SomeRows** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
 
 ```go
+package main
 
 import (
         "fmt"
@@ -175,40 +172,48 @@ In this example we deal with trajectories and the Go _interface_ to represent th
 The **Traj** interface allows to treat different kinds of trajectories in the same way. In the following example, only one line of the code would have to change if we wanted to process a DCD trajectory or a multiPDB instead of an XTC file. The most important function, ProcessTraj, is completely independent of the trajectory format.
 
 ```go
+
+package main
+
+import (
+        "fmt"
+        "github.com/rmera/gochem"
+        "github.com/skelterjohn/go.matrix"
+)
+
 func main() {
-	traj,err:=chem.MakeXtc("test.xtc")
-	if err != nil {
-		panic(err.Error())
-	}
-	ProcessTraj(traj)
+        traj, err := chem.MakeXtc("test.xtc")
+        if err != nil {
+                panic(err.Error())
+        }
+        ProcessTraj(traj)
 }
 
 //Obtains and prints the distance between atoms 2 and 10 (counting from zero) for each frame of trajectory
 //traj.
 func ProcessTraj(traj chem.Traj) {
-	for i:=0;;i++ { //infinite loop, we only break out of it by using "break"
-		coords, err := traj.Next(true)  //Obtain the next frame of the trajectory.
-		if err != nil && err.Error() != "No more frames" {
-			panic(err.Error())
-			break
-		} else if err == nil {
-			atom10:=coords.GetRowVector(10)
-			atom2:=coords.GetRowVector(2)
-			fmt.Println("Distance between the third and tenth atoms in the ",i+1," frame: ", Distance(atom10,atom2)), "A"
-		} else {
-			break //leave the loop if the trajectory is over (i.e. if we get a "No more frames" error when trying to read a new fram)
-		}
-	}
+        for i := 0; ; i++ { //infinite loop, we only break out of it by using "break"
+                coords, err := traj.Next(true) //Obtain the next frame of the trajectory.
+                if err != nil && err.Error() != "No more frames" {
+                        panic(err.Error())
+                        break
+                } else if err == nil {
+                        atom10 := coords.GetRowVector(10)
+                        atom2 := coords.GetRowVector(2)
+                        fmt.Println("Distance between the third and tenth atoms in the ", i+1, " frame: ", Distance(atom10, atom2), "A")
+                } else {
+                        break //leave the loop if the trajectory is over (i.e. if we get a "No more frames" error when trying to read a new fram)
+                }
+        }
 }
 
-
 //Calculates and returns the distance between two atoms.
-func Distance(atom1, atom2 *matrix.DenseMatrix) (float64){
-	at1:=atom1.Copy()
-	if err:=chem.SubRow(at1,atom2);err!=nil{
-		panic(err.Error())
-		}
-	return at1.TwoNorm()
+func Distance(atom1, atom2 *matrix.DenseMatrix) float64 {
+        at1 := atom1.Copy()
+        if err := chem.SubRow(at1, atom2); err != nil {
+                panic(err.Error())
+        }
+        return at1.TwoNorm()
 }
 
 ```
