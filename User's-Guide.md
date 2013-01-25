@@ -74,7 +74,7 @@ import "github.com/rmera/gochem"
 func main() {
         pulled_atoms := []int{43, 41, 42, 40, 85, 86, 87} //indexes
         pulling_vector := []int{40, 88}                   //The direction in which we pull is given by atoms 40 and 88 counting from 0
-        pull_ammount := 4.0                               //how much do we want to pull, in units of lenght
+        pull_ammount := 4.0                               //how much do we want to pull, in Angstroms
         mol, err := chem.XyzRead("sample.xyz")
         if err != nil {
                 panic(err.Error())
@@ -98,7 +98,7 @@ func main() {
 ```
 
 The most important functions used in this program are **chem.SomeRows()** and **chem.SetRows()**.
-The first function takes a DenseMatrix and a _slice_ of indexes (type int, starting from zero) and will return a new matrix made from the rows corresponding to the indexes given, in the order given. Since in gochem the coordinate for each atom is one row of a go.matrix DenseMatrix, you can use SomeRows to get the coordinates for a subset of atoms. After transforming the coordinates obtained with SomeRows, it is common to use SetRows, with the same _slice_ used with SomeRows, to replace the modified coordinates into the original DenseMatrix.
+The first function takes a DenseMatrix and a _slice_ of indexes (type int, starting from zero) and will return a new matrix made from the rows corresponding to the indexes given, in the order given. Since in gochem the coordinate for each atom is one row of a go.matrix DenseMatrix, you can use SomeRows to get the coordinates for a subset of atoms. After transforming the coordinates obtained with SomeRows, it is common to use SetRows, with the same _slice_ used with SomeRows, to replace the modified coordinates into the original DenseMatrix. Notice that gochem uses Angstroms as units of length.
 
 ```go
 indexes:=[]int{0,1,4}
@@ -167,3 +167,50 @@ func SelectResidue(mol chem.Ref, residue string) []int {
 
 The SelectResidue  function takes a **Ref** interface and a residue name. It returns the ID of all residues with that name in the **Ref**. With this information, the function main calls the gochem function
 **Molecules2Atoms** which takes a list of residue (aka molecule) indexes and returns the indexes of all the atoms belonging to those residues. These indexes can be used, for instance, as an argument to **SomeRows** to obtain the coordinates of the atoms in the desired residues (first example workflow).
+
+
+##Third example workflow.
+
+In this example we deal with trajectories and the Go _interface_ to represent them, **chem.Traj**. 
+The **Traj** interface allows to treat different kinds of trajectories in the same way. In the following example, only one line of the code would have to change if we wanted to process a DCD trajectory or a multiPDB instead of an XTC file. The most important function, ProcessTraj, is completely independent of the trajectory format.
+
+```go
+func main() {
+	traj,err:=chem.MakeXtc("test.xtc")
+	if err != nil {
+		panic(err.Error())
+	}
+	ProcessTraj(traj)
+}
+
+//Obtains and prints the distance between atoms 2 and 10 (counting from zero) for each frame of trajectory
+//traj.
+func ProcessTraj(traj chem.Traj) {
+	for i:=0;;i++ { //infinite loop, we only break out of it by using "break"
+		coords, err := traj.Next(true)  //Obtain the next frame of the trajectory.
+		if err != nil && err.Error() != "No more frames" {
+			panic(err.Error())
+			break
+		} else if err == nil {
+			atom10:=coords.GetRowVector(10)
+			atom2:=coords.GetRowVector(2)
+			fmt.Println("Distance between the third and tenth atoms in the ",i+1," frame: ", Distance(atom10,atom2)), "A"
+		} else {
+			break //leave the loop if the trajectory is over (i.e. if we get a "No more frames" error when trying to read a new fram)
+		}
+	}
+}
+
+
+//Calculates and returns the distance between two atoms.
+func Distance(atom1, atom2 *matrix.DenseMatrix) (float64){
+	at1:=atom1.Copy()
+	if err:=chem.SubRow(at1,atom2);err!=nil{
+		panic(err.Error())
+		}
+	return at1.TwoNorm()
+}
+
+```
+
+In the example, we use the **Next()** method of the interface **Traj**. This method reads the next frame in a trajectory and returns it to us as a DenseMatrix if we give it _true_ as an argument, or discards it, if we give a _false_. In this case we are interested in all the frames, so we always call **Next** with _true_ as argument.
