@@ -68,43 +68,43 @@ import "github.com/rmera/gochem"
 //In the direction of a hardcoded vectos. It builds 12 files with the pulled atoms  displaced by
 //different ammounts along the pulling vector
 func main() {
-        pulled_atoms := []int{43, 41, 42, 40, 85, 86, 87} //indexes
-        pulling_vector := []int{40, 88}                   //The direction in which we pull is given by atoms 40 and 88 counting from 0
-        pull_ammount := 4.0                               //how much do we want to pull, in Angstroms
-        mol, err := chem.XyzRead("sample.xyz")
-        if err != nil {
-                panic(err.Error())
-        }
-        pulled := chem.SomeRows(mol.Coords[0], pulled_atoms) //We use the pulled_atoms set of indexes to get the atoms we will be pulling
-        at1 := mol.Coord(pulling_vector[0], 0)
-        vector := mol.Coord(pulling_vector[1], 0).Copy() //We copy to avoid altering the atom 88 coordinates
-        err = vector.SubtractDense(at1)
-        if err != nil {
-                panic(err.Error())
-        }
-        vector = chem.Unitarize(vector)
-        vector.Scale(pull_ammount) //we started with an unit lenght bector and now multiply by the desired pull ammount
-        err = chem.AddRow(pulled, vector)
-        if err != nil {
-                panic(err.Error())
-        }
-        mol.Coords[0] = chem.SetRows(mol.Coords[0], pulled, pulled_atoms) //Now we put the pulled coordinates into the original molecule
-        chem.XyzWrite("sample_pulled.xyz", mol, mol.Coords[0])
+		pulled_atoms := []int{43, 41, 42, 40, 85, 86, 87} //indexes
+		pulling_vector := []int{40, 88}                   //The direction in which we pull is given by atoms 40 and 88 counting from 0
+		pull_ammount := 4.0                               //how much do we want to pull, in Angstroms
+		mol, err := chem.XyzRead("sample.xyz")
+		if err != nil {
+			panic(err.Error())
+		}
+		pulled:=chem.Zeros(7,3)
+		pulled.SomeRows(mol.Coords[0], pulled_atoms) //We use the pulled_atoms set of indexes to get the atoms we will be pulling
+		at1 := mol.Coord(pulling_vector[0], 0)
+		vector:=chem.Zeros(1,3)
+		vector.Clone(mol.Coord(pulling_vector[1], 0)) //We copy to avoid altering the atom 88 coordinates
+		vector.Sub(vector,at1)
+		vector.Unit(vector)
+		vector.Scale(pull_ammount,vector) //we started with an unit lenght bector and now multiply by the desired pull ammount
+		pulled.AddRow(pulled, vector)
+		if err != nil {
+			panic(err.Error())
+		}
+		mol.Coords[0].SetRows(pulled, pulled_atoms) //Now we put the pulled coordinates into the original molecule
+		chem.XyzWrite("sample_pulled.xyz", mol, mol.Coords[0])
 }
 ```
 
-The most important functions used in this program are **chem.SomeRows()** and **chem.SetRows()**.
-The first function takes a DenseMatrix and a _slice_ of indexes (type int, starting from zero) and will return a new matrix made from the rows corresponding to the indexes given, in the order given. Since in gochem the coordinate for each atom is one row of a go.matrix DenseMatrix, you can use SomeRows to get the coordinates for a subset of atoms. After transforming the coordinates obtained with SomeRows, it is common to use SetRows, with the same _slice_ used with SomeRows, to replace the modified coordinates into the original DenseMatrix. Notice that gochem uses Angstroms as units of length.
+The most important functions used in this program are the methods **.SomeRows()** and **.SetRows()**.
+The first function takes a DenseMatrix and a _slice_ of indexes (type int, starting from zero) and will put in the receiver a new matrix made from the rows corresponding to the indexes given, in the order given. Since in gochem the coordinate for each atom is one row of a go.matrix DenseMatrix, you can use SomeRows to get the coordinates for a subset of atoms. After transforming the coordinates obtained with SomeRows, it is common to use SetRows, with the same _slice_ used with SomeRows, to replace the modified coordinates into the original DenseMatrix. Notice that gochem uses Angstroms as units of length.
 
 ```go
+coords2transform:=chem.Zeros(3,3) //We reserve space for the coordinates we are about to get.
 indexes:=[]int{0,1,4}
-coords2transform:=chem.SomeRows(mollecule.Coods[0],indexes) //coords2transform contains a matrix with copies of
+coords2transform.SomeRows(mollecule.Coods[0],indexes) //coords2transform contains a matrix with copies of
 // the coordinates for atoms 0, 1 and 4 of molecule.
 
 coords2transform:=RandomTransformationFunction(coords2transform)  //coords2transform have been modified.
 //the corresponding coordinates in mollecule have not been altered.
 
-molecule.Coords[0]:=chem.SetCoords(molecule.Coords[0],coords2transform,indexes)  //Now the coordinates for
+molecule.Coords[0].SetCoords(coords2transform,indexes)  //Now the coordinates for
 //atoms 0, 1 and 4 in molecule have been replaced by the modified versions in coords2transform
 
 ```
@@ -118,32 +118,7 @@ The ```0``` index means that we are taking the coordinates from the first state 
 In the second example workflow we use a **Ref** interface to select atoms. Since everything except for the coordinates is stored in a **Ref** interface, we need it to decide which atoms we need to select (for instance, in order to use the **chem.SomeRows** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
 
 ```go
-package main
-
-import (
-        "fmt"
-        "github.com/rmera/gochem"
-)
-
-func main() {
-        mol, err := chem.PdbRead("2c9v.pdb", true)
-        if err != nil {
-                panic(err.Error())
-        }
-        //Use the reference to get the residue indexes for all histidine residues.
-        //This is the function written below.
-        ResSelected := SelectResidue(mol, "HIS")
-        fmt.Println("The histidines in this proteins are residues number:", ResSelected)
-        allowed_chains := []string{"A", "B"}
-        //With the follwing we obtains all atoms that belong to the desired
-        //molecules, in the allowed chains. In this case we allow both chains
-        //(A and B) in the PDB file.
-        HisAtoms := chem.Molecules2Atoms(mol, ResSelected, allowed_chains)
-        //now you can use HisAtoms as indexes for chem.SomeCoords() and follow the first workflow.
-        //I'm too lazy to do it here ;-)
-        fmt.Println("Atom indexes for all histidine atoms:", HisAtoms)
-
-}
+:
 
 //Uses a reference (mol) and a residue name (3-letter code) and returns a list with the ID of those residues in the molecule.
 func SelectResidue(mol chem.Ref, residue string) []int {
@@ -178,7 +153,6 @@ package main
 import (
         "fmt"
         "github.com/rmera/gochem"
-        "github.com/skelterjohn/go.matrix"
 )
 
 func main() {
@@ -192,14 +166,16 @@ func main() {
 //Obtains and prints the distance between atoms 2 and 10 (counting from zero) for each frame of trajectory
 //traj.
 func ProcessTraj(traj chem.Traj) {
+        atom10:=chem.EmptyCoords()
+        atom2:=chem.EmptyCoords()
         for i := 0; ; i++ { //infinite loop, we only break out of it by using "break"
                 coords, err := traj.Next(true) //Obtain the next frame of the trajectory.
                 if err != nil && err.Error() != "No more frames" {
                         panic(err.Error())
                         break
                 } else if err == nil {
-                        atom10 := coords.GetRowVector(10)
-                        atom2 := coords.GetRowVector(2)
+                        atom10.RowView(coords,10)
+                        atom2.RowView(coords,2)
                         fmt.Println("Distance between the third and tenth atoms in the ", i+1, " frame: ", Distance(atom10, atom2), "A")
                 } else {
                         break //leave the loop if the trajectory is over (i.e. if we get a "No more frames" error when trying to read a new fram)
@@ -208,12 +184,10 @@ func ProcessTraj(traj chem.Traj) {
 }
 
 //Calculates and returns the distance between two atoms.
-func Distance(atom1, atom2 *matrix.DenseMatrix) float64 {
-        at1 := atom1.Copy()
-        if err := chem.SubRow(at1, atom2); err != nil {
-                panic(err.Error())
-        }
-        return at1.TwoNorm()
+func Distance(atom1, atom2 *CoordMatrix) float64 {
+        res := chem.Zeros(1,3)
+        res.Sub(at1, atom2)
+        return res.Norm(2)
 }
 
 ```
