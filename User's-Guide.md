@@ -22,10 +22,10 @@ molecules.
 	they should be separated from the rest.) The helper functions 
 	provided are to be clearly identified and isolated from the core
 	of the library.
-* Try to avoid the need for users to know gomatrix as much as possible
+* Try to avoid the need for users to know gonum as much as possible
 	-Supply convenience functions to deal with coordinates.
-	-Of course users wanting to code calculations will need gomatrix 
-	anyway.
+	-Of course users wanting to code calculations will need gonum 
+	functions anyway.
 * Fast and light
 * Concurrent when possible and necessary
 * Easy to extend
@@ -37,12 +37,19 @@ The library's core are the **Atom** type and two go _interfaces_
 
 * The **chem.Atom**, (or **Atom**) type contains the information about one atom, except for it coordinates. Details [here](http://godoc.org/github.com/rmera/gochem#Atom). 
 * The **chem.Ref** (or **Ref**) interface. Contains and allow access to the **Atom** objects.
-* The **chem.Traj** (or **Traj**) interface. Contains the coordinates for all the states of the atoms of a system. The coordinates for each state are implemented as a [go.matrix](https://github.com/skelterjohn/go.matrix) [matrix.DenseMatrix](http://godoc.org/github.com/skelterjohn/go.matrix#DenseMatrix)
+* The **chem.Traj** (or **Traj**) interface. Contains the coordinates for all the states of the atoms of a system. The coordinates for each state are implemented as **CoordMatrix** objects, which implement most of the interfaces defined by the [gonum](http://groups.google.com/group/gonum-dev/topics) API.
 
 
-The most important concrete implementation of Ref and Traj is the type **Molecule**. Molecule is the type you obtain when you read a PDB or an XYZ file into gochem. Appart from implementing the Ref and Traj interfaces, it contains information about the b-factors of a molecule (information present in a PDB file).
+The most important concrete implementation of Ref and Traj is the type **Molecule**. Molecule is the type you obtain when you read a PDB or an XYZ file into gochem. Apart from implementing the Ref and Traj interfaces, it contains information about the b-factors of a molecule (information present in a PDB file).
 
-Most gochem functions require a Ref interface and a Traj interface as arguments. Several others take a Traj and a DenseMatrix (i.e. the coordinates for one state). 
+Some gochem functions require a Ref interface and a Traj interface as arguments. Several others take a Traj and a CoordMatrix (i.e. the coordinates for one state). 
+
+The methods for the CoordMatrix type, and in general, gochem methods, follow the convention of the math/big 
+part of the go standard library and of gonum: When a method would return a CoordMatrix, the result is not returned, but put in the receiver of the method instead.
+Example:
+```go
+ A.Add(B,C)  //The method Add adds B and C, putting the result in A.
+```
 
 ##First example workflow.
 
