@@ -118,7 +118,34 @@ The ```0``` index means that we are taking the coordinates from the first state 
 In the second example workflow we use a **Ref** interface to select atoms. Since everything except for the coordinates is stored in a **Ref** interface, we need it to decide which atoms we need to select (for instance, in order to use the **chem.SomeRows** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
 
 ```go
-:
+
+package main
+
+import (
+        "fmt"
+        "github.com/rmera/gochem"
+)
+
+func main() {
+        mol, err := chem.PdbRead("2c9v.pdb", true)
+        if err != nil {
+                panic(err.Error())
+        }
+        //Use the reference to get the residue indexes for all histidine residues.
+        //This is the function written below.
+        ResSelected := SelectResidue(mol, "HIS")
+        fmt.Println("The histidines in this proteins are residues number:", ResSelected)
+        allowed_chains := []string{"A", "B"}
+        //With the follwing we obtains all atoms that belong to the desired
+        //molecules, in the allowed chains. In this case we allow both chains
+        //(A and B) in the PDB file.
+        HisAtoms := chem.Molecules2Atoms(mol, ResSelected, allowed_chains)
+        //now you can use HisAtoms as indexes for chem.SomeCoords() and follow the first workflow.
+        //I'm too lazy to do it here ;-)
+        fmt.Println("Atom indexes for all histidine atoms:", HisAtoms)
+
+}
+
 
 //Uses a reference (mol) and a residue name (3-letter code) and returns a list with the ID of those residues in the molecule.
 func SelectResidue(mol chem.Ref, residue string) []int {
