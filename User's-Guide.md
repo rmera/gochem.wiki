@@ -202,8 +202,9 @@ func main() {
 func ProcessTraj(traj chem.Traj) {
         atom10:=chem.EmptyCoords()
         atom2:=chem.EmptyCoords()
+        coords:=chem.Zeros(traj.Len(),3)
         for i := 0; ; i++ { //infinite loop, we only break out of it by using "break"
-                coords, err := traj.Next(true) //Obtain the next frame of the trajectory.
+                err := traj.Next(coords) //Obtain the next frame of the trajectory.
                 if err != nil && err.Error() != "No more frames" {
                         panic(err.Error())
                         break
@@ -226,4 +227,4 @@ func Distance(atom1, atom2 *CoordMatrix) float64 {
 
 ```
 
-In the example, we use the **Next()** method of the interface **Traj**. This method reads the next frame in a trajectory and returns it to us as a DenseMatrix if we give it _true_ as an argument, or discards it, if we give a _false_. In this case we are interested in all the frames, so we always call **Next** with _true_ as argument.
+In the example, we use the **Next()** method of the interface **Traj**. This method reads the next frame in a trajectory. If we give it a pointer to a valid _CoordMatrix_ as an argument it will put the frame in that _CoordMatrix_. If we give it nil, it will discard it. In this case we are interested in all the frames, so we always call **Next** with the same valid _CoordMatrix_ object.
