@@ -227,4 +227,4 @@ func Distance(atom1, atom2 *CoordMatrix) float64 {
 
 ```
 
-In the example, we use the **Next()** method of the interface **Traj**. This method reads the next frame in a trajectory. If we give it a pointer to a valid _CoordMatrix_ as an argument it will put the frame in that _CoordMatrix_. If we give it nil, it will discard it. In this case we are interested in all the frames, so we always call **Next** with the same valid _CoordMatrix_ object.
+In the example, we use the **Next()** method of the interface **Traj**. This method reads the next frame in a trajectory. If we give it a pointer to a valid _CoordMatrix_ as an argument it will put the frame in that _CoordMatrix_. If we give it _nil_, it will discard it. In this case we are interested in all the frames, so we always call **Next** with the same valid _CoordMatrix_ object.
