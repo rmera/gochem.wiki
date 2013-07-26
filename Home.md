@@ -49,8 +49,8 @@ can be superimposed.
 10.  Calculates and draws Ramachandran plots (uses the Plotinum library).
         for an aminoacidic chain or a subset of it.
 11.  Generates input for, run and recover results from QM calculations
-	with Turbomole, Orca and MoPAC (which must be obtained independently from their respective     
-        distributors.)
+	with Turbomole, Orca and MOPAC (which must be obtained independently from their respective     
+        distributors). Interfacing gochem to other QM codes is fairly simple.
 
 #Installation
 After you have installed the Go toolchain and set up the environment variables ([instructions here](http://golang.org/doc/install)), you can install gochem by simply typing the following on a terminal:
