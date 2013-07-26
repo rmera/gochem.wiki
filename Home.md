@@ -9,7 +9,50 @@ Gochem contains contributions from Prof. Verónica Jimenez C. (Universidad de Co
 
 _The developer dedicates his effort to the long life of the Ven. Khenpo Phuntzok Tenzin Rinpoche._
 
-#Installation.
+#Current capabilities
+1.  Reads/writes PDB and XYZ files.
+
+3.  Reads XTC and DCD trajectory files, both sequentially and concurrently.
+
+2.  Superimposes molecules (especially adequate for non-proteins since  
+doesn't use sequence information). The user specify what 
+atoms to use for the superimposing transformation calculation. 
+Then all the atoms will be superimposed accordingly This means that non-identical molecules
+can be superimposed.
+
+4.  Calculates RMSD between sets of coordinates.
+
+5.  Allows to select atoms and coordinates by using a go slice 
+       of indexes.
+
+6.  Allows to replace selected coordinates for a new set.
+
+7.  Calculates moment tensor and elipsoid of inertia--related properties 
+
+8.  The Molecule object implements the sort.Interface interface, 
+    so atoms can easily be sorted by b-factors.
+
+9.  Axis manipulation:
+        + Align a vector with the Z axis
+	+ Rotate around the Z axis until the xy projection of a vector becomes 
+	the Y axis
+	+ Rotate a sub-group of atoms in a molecule using any 2 coordinates as
+        the rotation axis.
+
+	*The previous are implemented using Clifford algebra and, as a 
+	legacy version, Euler angles and rotation matrices (math for the 
+	Cliffor algebra implementation by Doc. Dr. Janne Pesonen). 
+	The Clifford algebra implementation is concurrent. In general, 
+	Clifford algebra is mathematically better behaving than Euler 
+	angles, which are not defined for certain rotations.*
+
+10.  Calculates and draws Ramachandran plots (uses the Plotinum library).
+        for an aminoacidic chain or a subset of it.
+11.  Generates input for, run and recover results from QM calculations
+	with Turbomole, Orca and MoPAC (which must be obtained independently from their respective     
+        distributors.)
+
+#Installation
 After you have installed the Go toolchain and set up the environment variables ([instructions here](http://golang.org/doc/install)), you can install gochem by simply typing the following on a terminal:
 
 **go get github.com/rmera/gochem**
@@ -26,7 +69,7 @@ The types, functions, etc. of gochem can be found in the corresponding [GoDoc](h
 
 
 
-# Example programs.
+# Example programs
 Some simple programs are provided, with an explanation, to illustrate the usage of gochem.
 
 [Superimposing two structures.](https://github.com/rmera/gochem/wiki/Super)
