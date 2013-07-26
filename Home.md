@@ -39,7 +39,7 @@ can be superimposed.
 	+ Rotate a sub-group of atoms in a molecule using any 2 coordinates as
         the rotation axis.
 
-	*The previous are implemented using Clifford algebra and, as a 
+	*The latter is implemented using Clifford algebra and, as a 
 	legacy version, Euler angles and rotation matrices (math for the 
 	Cliffor algebra implementation by Doc. Dr. Janne Pesonen). 
 	The Clifford algebra implementation is concurrent. In general, 
