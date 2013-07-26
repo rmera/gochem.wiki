@@ -94,3 +94,5 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
 See <http://www.gnu.org/licenses/> for more information.
+
+The gochem mascot is a modification by Sebastian Franchini of the Go programing language mascot, by Renée French.
