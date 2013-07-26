@@ -32,10 +32,11 @@ can be superimposed.
 8.  The Molecule object implements the sort.Interface interface, 
     so atoms can easily be sorted by b-factors.
 
-9.  Axis manipulation:
-        + Align a vector with the Z axis
+9.  Axis manipulation:          
+
+	+Align a vector with the Z axis.
 	+ Rotate around the Z axis until the xy projection of a vector becomes 
-	the Y axis
+	the Y axis.
 	+ Rotate a sub-group of atoms in a molecule using any 2 coordinates as
         the rotation axis.
 
