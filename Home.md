@@ -1,5 +1,6 @@
-Gochem is an open source (LGPL2.1) library for chemistry, with some emphasis on computational biochemistry, written in the Go programing language. See the README file in the [Github repository](https://github.com/rmera/gochem) for an account of its current capabilities.
+![chemistry gopher](https://raw.github.com/rmera/gochem/master/images/gopherweb.png) 
 
+Gochem is an open source (LGPL2.1) library for chemistry, with some emphasis on computational biochemistry, written in the Go programing language. See the README file in the [Github repository](https://github.com/rmera/gochem) for an account of its current capabilities.
 Gochem  development started at the [Laboratory for instruction in Swedish](http://www.chem.helsinki.fi), Department of Chemistry, University of Helsinki, Finland.  It is currently developed at [Prof. Ochsenfeld's Theoretical Chemistry group] (http://www.cup.uni-muenchen.de/pc/ochsenfeld/), Ludwig Maximilan University, Munich, Germany.
 
 The developer is Dr. Raúl Mera Adasme. 
