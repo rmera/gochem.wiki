@@ -1,8 +1,8 @@
 #Introduction
 
 This guide assumes you can program in the Go language. It's easy!
-go to [golang.org](http://www.golang.org), Take the [Tour of go](http://tour.golang.org/), and 
-you will pretty much  be ready to start. In the guide, Go "slang" words are written in _italics_.
+Take the [Tour of go](http://tour.golang.org/), and 
+you will be pretty much ready to start. You can also go to [golang.org](http://www.golang.org) for more documentation. In this guide, Go "slang" words are written in _italics_.
 Names of gochem types and functions are written in **bold face**, at least the first time they are mentioned.
 
 ##What is gochem?
