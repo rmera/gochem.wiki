@@ -1,6 +1,6 @@
 The Following program reads an XYZ file, which name has been passed as an argument. It rotates a bunch of atoms about an axis defined by two more atoms. For simplicity, the rotated atoms and the ones defining the axis have been hardcoded in the program, so they have to be modified in the code for the system of interest.
 
-The program rotates the atoms by several angles (also hardcoded for simplicity), writing a new XYZ and preparing an ORCA single-point energy calculation for each angle of rotation. Note that in order to run the energy calculations you need the ORCA software version 2.9, which you can obtain from their developers [here](http://www.mpibac.mpg.de/bac/logins/neese/description.php). 
+The program rotates the atoms by several angles (also hardcoded for simplicity), writing a new XYZ and preparing an ORCA single-point energy calculation for each angle of rotation. Note that in order to run the energy calculations you need the ORCA software version 2.9, which you can obtain from their developers [here](http://cec.mpg.de/forum/downloads.php). 
 
 Note that the calculation settings are defined once and used as many times as needed. In setting the inputs, it is possible to go with the defaults to a rather large degree. In this case we have made some changes, and  made the density functional explicit (the default is a revPBE/def2-SVP single-point calculation using the RI approximation and Grimme _et al._ [D3 dispersion correction](http://toc.uni-muenster.de/DFTD3/)). 
 
