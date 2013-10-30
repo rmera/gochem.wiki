@@ -73,21 +73,45 @@ The **chem.Molecule** type contains also additional data: It contains the B-fact
 
 ##Method implementation.
 
+###Normal method operation.
 
+goChem aims to follow the style of the Go standard library and of the [gonum](https://www.github.com/gonum/matrix) set of libraries. For complex values (like atoms, coordinates and the like), the new value produced by the function is not returned, but instead is put in the _received_ or the method. This means that if we want to add two vectors A and B and put the result in the variable B we do NOT do the following:
 
-
-
-
-The most important concrete implementation of Ref and Traj is the type **Molecule**. Molecule is the type you obtain when you read a PDB or an XYZ file into gochem. Apart from implementing the Ref and Traj interfaces, it contains information about the b-factors of a molecule (information present in a PDB file).
-
-Some gochem functions require a Ref interface and a Traj interface as arguments. Several others take a Traj and a CoordMatrix (i.e. the coordinates for one state). 
-
-The methods for the CoordMatrix type, and in general, gochem methods, follow the convention of the math/big 
-part of the go standard library and of gonum: When a method would return a CoordMatrix, the result is not returned, but put in the receiver of the method instead.
-Example:
 ```go
- A.Add(B,C)  //The method Add adds B and C, putting the result in A.
+ C:=A.Add(B)  //This is incorrect!
 ```
+Instead, we first prepare a C vector, and then do:
+```go
+ C.Add(A,B)  //The result of A+B is stored in C
+```
+This approach allow to use the same variable C for several different calculations, which allows less memory to be used, making the faster and less demanding programs.
+
+###Exceptions: The method **Next**.
+
+The first exception to the previous rule is the method **Next** of the interface **chem.Traj**.
+
+The method **Next** is also designed to save memory, as trajectories can be very large objects.
+As putting the information in the received would be senseless in this case, the method **Next** ask you for the coordinates as a parameter.
+
+If we have a **chem.Traj** in a variable "B", and want to use **Next** to put the next frame in a variable "coords", we need to first build a **chem.VecMatrix** of size Nx3, where N is the number of atoms in the trajectory, put it in the variable "coords" and give it to Next() as a parameter. The matrix in the variable coords will be filled with the coordinates of the next frame in B.
+
+```go
+ B.Next(coords)  //correct, make sure that coords is of the right size.
+```
+One might ask, how can we know the number of atoms in the trajectory? or, put in another way, how do we know which size should coord be?. The interface **chem.Traj** provides a method **Len** which returns precise this value:
+```go
+ NAtoms:=B.Len()  //Now we now that we need a NAtomsx3 chem.VecMatrix to store the coordinates. 
+```
+
+If we are not interested in the next frame of B, we can discard it by giving _nil_ as a parameter to Next (remember, nil is equivalent to NULL in c).
+```go
+ B.Next(nil)  //correct, the next frame will be discarded
+```
+
+##Other exceptions
+Gochem methods that produce basic Go types, such as numbers (_float64_,_int_, etc), strings or similar, simply return their values, like the function **Len** just discussed. In addition, functions that produce a reference to an object instead of a copy may return the value, as a reference barely uses memory.
+
+
 
 ##First example workflow.
 
