@@ -36,19 +36,19 @@ molecules.
 #Installation 
 Assuming that you have installed Go, the installation of goChem is very simple. In addition to Go, you need to have the following installed:
 
-*Git
-*Mercurial (only if you need Ramachandran plots)
-*The xdrfile libraty from the GROMACS project, which is open-source and can be obtained [here]ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz (only if you need to read XTC files).
+* Git
+* Mercurial (only if you need Ramachandran plots)
+* The xdrfile libraty from the GROMACS project, which is open-source and can be obtained [here](ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz) (only if you need to read XTC files).
 
 If you need xdrfile, make sure that the include files and the library itself are available to the compiler/linker.
 
 Having the needed software, the only command you need to issue is:
 
-go get github.com/rmera/gochem
+**go get github.com/rmera/gochem**
 
 To have goChem installed in your machine. In order to have support for Ramachandran plots, you need, in addition, the following command:
 
-go get -tags "plot" github.com/rmera/gochem
+**go get -tags "plot" github.com/rmera/gochem**
 
 
 #Basic information
@@ -125,7 +125,7 @@ Instead, we first prepare a C vector, and then do:
 ```go
  C.Add(A,B)  //The result of A+B is stored in C
 ```
-This approach allow to use the same variable C for several different calculations, which allows less memory to be used, making the faster and less demanding programs.
+This approach allow to use the same variable C for several different calculations, which allows less memory to be used, resulting in faster and less demanding programs.
 
 ###Exceptions: The method **Next**.
 
