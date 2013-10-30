@@ -11,9 +11,8 @@ Names of gochem types and functions are written in **bold face**, at least the f
 
 Gochem is a library for chemistry, especially computational 
 biochemistry, in go. It provides structures for handling atoms and 
-molecules, reading/writing some common formats (currently xyz, PDB, 
-xtc and dcd) and a few functions for geometrical manipulation of 
-molecules.
+molecules, reading/writing some common formats (currently xyz, pdb, 
+xtc and dcd), functions for geometrical analysis and manipulation of molecules, and functions for interaction with several quantum chemistry programs.
 
 ##Design goals
 
