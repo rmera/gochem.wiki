@@ -31,13 +31,51 @@ molecules.
 * Easy to extend
 * Useful for computational biochemistry at a classical and QM levels.
 
-#Using the library
 
-The library's core are the **Atom** type and two go _interfaces_
+#Basic information
 
-* The **chem.Atom**, (or **Atom**) type contains the information about one atom, except for it coordinates. Details [here](http://godoc.org/github.com/rmera/gochem#Atom). 
-* The **chem.Ref** (or **Ref**) interface. Contains and allow access to the **Atom** objects.
-* The **chem.Traj** (or **Traj**) interface. Contains the coordinates for all the states of the atoms of a system. The coordinates for each state are implemented as **CoordMatrix** objects, which implement most of the interfaces defined by the [gonum](http://groups.google.com/group/gonum-dev/topics) API.
+##The basic types.
+
+The library's core is one abstract type, the **chem.Ref** _interface_, which stores information of about a molecule which is not expected to change easily (mostly, atomic data other than coordinates), and a concrete type, **chem.VecMatrix**, which stores coordinates. **chem.VecMatrix**. The information stored in a **chem.Ref** interface is called the **Topology** of a molecule.
+
+###The **chem.Ref** _interface_
+The main object stored in a **chem.Ref** is the non-geometrical atomic data for all the atoms in a molecule (although other data such as total charge and total multiplicity is also stored). The atomic data  for each atom is stored in the type **chem.Atom**. 
+
+It could be said that a **chem.Ref** is little more than a collection of **chem.Atoms** with a little metadata, and several _methods_ to view and manipulate the **chem.Atom** collection. As with every Go _interface_, you interact with a **chem.Ref** only via the exposed _methods_. 
+
+It is important to notice that there are several interfaces that contain 
+some of the methods of **chem.Ref** allowing a more limited interaction with the atoms (read-only, write-only, etc.)
+
+###The **chem.VecMatrix** type
+The type that stores the coordinates of the atoms in a molecule, **chem.VecMatrix** is different from **chem.Ref** in the sense that it is a concrete _type_, not an interface. **chem.VecMatrix** is simply a 3xN matrix, where N is the number of atoms in the molecule.
+
+**chem.VecMatrix** implements most of the interfaces defined in the [gonum/matrix](https://www.github.com/gonum/matrix). library for linear algebra, so it can be used with the functions of that library. **chem.VecMatrix** contains some specific methods not present in the gonum/matrix library which are especial for manipulations of atomic coordinates in 3D space.
+
+Most functions in goChem require both a **chem.VecMatrix** and a **chem.Ref** (or a subset of **chem.Ref**) as parameters, although some functions which deal exclusively with geometry might require only a **chem.VecMatrix** (i.e. the coordinates of a molecule) 
+
+An additional type important in goChem is the **chem.Traj** _interface_. It represent a trajectory, or a collection of different geometries, or "frames" for the same molecule (for instance, the evolution in time of a molecule). As such, it consists of a collection of **chem.VecMatrix** objects. The main method of the **chem.Traj** _interface_ is the **Next** method, which allows to obtain the next frame (i.e. the next **chem.VecMatrix**)  of the trajectory.
+
+###The ***chem.Molecule** type.
+
+The most important concrete implementation of the **chem.Ref** interface is the **chem.Molecule** type.
+This is the type that you will get when you use goChem to read a PDB or XYZ file. It describes a Molecule, including the coordinates and the atomic data.  
+
+As for the coordinates,  **chem.Molecule** can contain the geometries for different states of a molecule (for instance, if you read a multi-PDB or a multi-XYZ file). Because of this, **chem.Molecule** not only implements the **chem.Ref** _interface_ but also the **chem.Traj** _interface_. In most cases, like when a single-PDB is read, **chem.Molecule** will contain a trajectory of only one frame.
+
+In **chem.Molecule**, the trajectory is stored in a _slice_ of **chem.VecMatrix**. The slice is in a field called Coords. This means that if you have a variable of type **chem.VecMatrix** called "A" and you want to obtain the first frame of the trajectory in "A" (which in many cases will be the only frame), you can use 
+the following line:
+```go
+ coords:=A.Coords[0]  //The method Add adds B and C, putting the result in A.
+```
+And you will have the coordinates (as a **chem.VecMatrix**) stored in the variable "coord".
+
+The **chem.Molecule** type contains also additional data: It contains the B-factor, or temperature factors for each state of a molecule (i.e. one B-factor set for each frame), if applicable (only PDB files contain B-factor information). 
+
+##Method implementation.
+
+
+
+
 
 
 The most important concrete implementation of Ref and Traj is the type **Molecule**. Molecule is the type you obtain when you read a PDB or an XYZ file into gochem. Apart from implementing the Ref and Traj interfaces, it contains information about the b-factors of a molecule (information present in a PDB file).
