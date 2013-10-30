@@ -51,8 +51,35 @@ To have goChem installed in your machine. In order to have support for Ramachand
 go get -tags "plot" github.com/rmera/gochem
 
 
-
 #Basic information
+
+##A little Go reminber.
+
+This reminder is not a replacement for taking the tour of Go, or reading documentation. It mostly hopes to allow you not to have to go back to the documentation every second.  We do not explain Go here. We mostly give quick and dirty definitions, and rough equivalents in other programming languages, for key Go concepts used in the rest of this guide. The defined concepts are in logical, rather than in alphabetic order.
+
+###Slice.
+A slice is an array of objects, all of the same type. Its contents can be altered, and its length can vary.
+you can obtain sub-slices of a slice. This sub-slices will be slices too, and any change in the sub-slice will be reflected in the original slice, and vice-versa. Slices are equivalent to Python lists (except that all the elements must be of the same type).
+
+###Method.
+Similar to in C++, Python, etc, a method is a function that is attached to a type.  If you have an object A of a type B, and type B has the method C, you can call the method C by doing:
+```go
+ A.C()
+```
+In this case, A is said to be the _received_ of the method.
+
+###Receiver
+An object on which a method is called (see above).
+
+###Interface
+An interface is an abstract type. It defines a set of methods. If any object has the methods defined in the
+interface, it is said that the object _implements_ the interface.  For instance, if you define an interface called Jumper which defines only the method Jump(), and then define a function that takes a Jumper interface as argument, it means that this function will accept any object that has a Jump() method.
+The function will not know anything about the object, except that it has a Jump() method.
+
+
+
+
+
 
 ##The basic types.
 
