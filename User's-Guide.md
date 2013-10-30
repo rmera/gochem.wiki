@@ -66,7 +66,7 @@ you can obtain sub-slices of a slice. This sub-slices will be slices too, and an
 ```go
  A.C()
 ```
-In this case, A is said to be the _received_ of the method.
+In this case, A is said to be the _receiver_ of the method.
 
 * **Receiver**. An object on which a method is called (see above).
 
