@@ -1,4 +1,6 @@
 #Introduction
+**NOTE: This guide applies to the new version of goChem, which is in the _devel_ branch of the repository.
+It does NOT apply to the current verion in the _master_ branch (although the changes are not too radicals). Very soon, the new version of goChem will be available in the _master_ branch. Meanwhile, if you want to use the new version, please git-clone the goChem repository by hand (instead of using go get) and switch to the _devel_ branch**
 
 This guide assumes you can program in the Go language. It's easy!
 Take the [Tour of go](http://tour.golang.org/), and 
@@ -30,6 +32,24 @@ molecules.
 * Concurrent when possible and necessary
 * Easy to extend
 * Useful for computational biochemistry at a classical and QM levels.
+
+#Installation 
+Assuming that you have installed Go, the installation of goChem is very simple. In addition to Go, you need to have the following installed:
+
+*Git
+*Mercurial (only if you need Ramachandran plots)
+*The xdrfile libraty from the GROMACS project, which is open-source and can be obtained [here]ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz (only if you need to read XTC files).
+
+If you need xdrfile, make sure that the include files and the library itself are available to the compiler/linker.
+
+Having the needed software, the only command you need to issue is:
+
+go get github.com/rmera/gochem
+
+To have goChem installed in your machine. In order to have support for Ramachandran plots, you need, in addition, the following command:
+
+go get -tags "plot" github.com/rmera/gochem
+
 
 
 #Basic information
@@ -108,14 +128,16 @@ If we are not interested in the next frame of B, we can discard it by giving _ni
  B.Next(nil)  //correct, the next frame will be discarded
 ```
 
-##Other exceptions
+###Other exceptions
 Gochem methods that produce basic Go types, such as numbers (_float64_,_int_, etc), strings or similar, simply return their values, like the function **Len** just discussed. In addition, functions that produce a reference to an object instead of a copy may return the value, as a reference barely uses memory.
 
 
+#Learning by example: Basic goChem usage
+All examples in this chapter can be downloaded, along with the data they need to operate, from the [examples_gochem](https://github.com/rmera/examples_gochem) repository.
 
-##First example workflow.
+##First example workflow
 
-The work made on a typical small gochem program could be sumarized in the following steps:
+The work made on a typical small goChem program could be sumarized in the following steps:
 
 
 * Load a system from a PDB or XYZ file, obtaining a chem.Molecule.
@@ -128,75 +150,62 @@ The work made on a typical small gochem program could be sumarized in the follow
 The following code shows such a program. In this case, the program modifies the original coordinates.
 
 ```go
-
-package main
-
-import "github.com/rmera/gochem"
-
-//TestGeo opens the sample.xyz file in the test directory, and pull a number of hardcoded atoms
-//In the direction of a hardcoded vectos. It builds 12 files with the pulled atoms  displaced by
-//different ammounts along the pulling vector
-func main() {
-		pulled_atoms := []int{43, 41, 42, 40, 85, 86, 87} //indexes
-		pulling_vector := []int{40, 88}                   //The direction in which we pull is given by atoms 40 and 88 counting from 0
-		pull_ammount := 4.0                               //how much do we want to pull, in Angstroms
-		mol, err := chem.XyzRead("sample.xyz")
-		if err != nil {
-			panic(err.Error())
-		}
-		pulled:=chem.Zeros(7,3)
-		pulled.SomeRows(mol.Coords[0], pulled_atoms) //We use the pulled_atoms set of indexes to get the atoms we will be pulling
-		at1 := mol.Coord(pulling_vector[0], 0)
-		vector:=chem.Zeros(1,3)
-		vector.Clone(mol.Coord(pulling_vector[1], 0)) //We copy to avoid altering the atom 88 coordinates
-		vector.Sub(vector,at1)
-		vector.Unit(vector)
-		vector.Scale(pull_ammount,vector) //we started with an unit lenght bector and now multiply by the desired pull ammount
-		pulled.AddRow(pulled, vector)
-		if err != nil {
-			panic(err.Error())
-		}
-		mol.Coords[0].SetRows(pulled, pulled_atoms) //Now we put the pulled coordinates into the original molecule
-		chem.XyzWrite("sample_pulled.xyz", mol, mol.Coords[0])
+func One() {
+        pulled_atoms := []int{43, 41, 42, 40, 85, 86, 87} //indexes
+        pulling_vector := []int{40, 88} //The direction in which we pull is given by atoms 40 and 88 counting from 0
+        pull_ammount := 4.0 //how much do we want to pull, in Angstroms
+        mol, err := chem.XYZRead("sample.xyz")
+        if err != nil {
+                panic(err.Error())
+        }
+        pulled := chem.ZeroVecs(7)
+        pulled.SomeVecs(mol.Coords[0], pulled_atoms) //We use the pulled_atoms set of indexes to get the atoms we will be pulling
+        at1 := mol.Coord(pulling_vector[0], 0)
+        vector := chem.ZeroVecs(1)
+        vector.Clone(mol.Coord(pulling_vector[1], 0)) //We copy to avoid altering the atom 88 coordinates
+        vector.Sub(vector, at1)
+        vector.Unit(vector)
+        vector.Scale(pull_ammount, vector) //we started with an unit length vector and now multiply by the desired pull ammount
+        pulled.AddRow(pulled, vector)
+        if err != nil {
+                panic(err.Error())
+        }
+        mol.Coords[0].SetVecs(pulled, pulled_atoms) //Now we put the pulled coordinates into the original molecule
+        chem.XYZWrite("sample_pulled.xyz", mol.Coords[0], mol)
 }
+
+
 ```
 
-The most important functions used in this program are the methods **.SomeRows()** and **.SetRows()**.
-The first function takes a DenseMatrix and a _slice_ of indexes (type int, starting from zero) and will put in the receiver a new matrix made from the rows corresponding to the indexes given, in the order given. Since in gochem the coordinate for each atom is one row of a go.matrix DenseMatrix, you can use SomeRows to get the coordinates for a subset of atoms. After transforming the coordinates obtained with SomeRows, it is common to use SetRows, with the same _slice_ used with SomeRows, to replace the modified coordinates into the original DenseMatrix. Notice that gochem uses Angstroms as units of length.
+The most important functions used in this program are the methods **.SomeVecs()** and **.SetVecs()**.
+The first function takes a **chem.VecMatrix** and a _slice_ of indexes (type int, starting from zero) and will put in the receiver a new matrix made from the rows corresponding to the indexes given, in the order given. In this way, first a **chem.VecMatrix** of the appropiate size, and filled with zeroes is produced by the function **chem.ZeroVecs**. After calling **SomeVecs** the zeroes in the matrix are replaced by the coordinates of the atoms of interest.
+
+After transforming the coordinates obtained with **SomeVecs**, it is common to use **SetVecs**, with the same _slice_ used by **SomeVecs**, to replace the modified coordinates into the original coordinates Notice that goChem uses Angstroms as units of length. Summarizing:
 
 ```go
-coords2transform:=chem.Zeros(3,3) //We reserve space for the coordinates we are about to get.
+coords2transform:=chem.ZeroVecs(3) //We reserve space for the coordinates we are about to get.
 indexes:=[]int{0,1,4}
-coords2transform.SomeRows(mollecule.Coods[0],indexes) //coords2transform contains a matrix with copies of
+coords2transform.SomeVecs(mollecule.Coods[0],indexes) //coords2transform contains a matrix with copies of
 // the coordinates for atoms 0, 1 and 4 of molecule.
 
 coords2transform:=RandomTransformationFunction(coords2transform)  //coords2transform have been modified.
 //the corresponding coordinates in mollecule have not been altered.
 
-molecule.Coords[0].SetCoords(coords2transform,indexes)  //Now the coordinates for
+molecule.Coords[0].SetVecs(coords2transform,indexes)  //Now the coordinates for
 //atoms 0, 1 and 4 in molecule have been replaced by the modified versions in coords2transform
 
 ```
 
-Note that the coordinates of the system are ```molecule.Coords[0]``` (or ```mol.Coords[0]``` in the main example).
-The ```0``` index means that we are taking the coordinates from the first state of the system.
+Note that the coordinates of the system are ```molecule.Coords[0]``` (or ```mol.Coords[0]``` in the main example). The ```0``` index means that we are taking the coordinates from the first state (frame) of the system.
 
 
 ##Second example workflow.
 
-In the second example workflow we use a **Ref** interface to select atoms. Since everything except for the coordinates is stored in a **Ref** interface, we need it to decide which atoms we need to select (for instance, in order to use the **chem.SomeRows** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
+In the second example workflow we use a **Ref** interface to select atoms. Since everything except for the coordinates is stored in a **Ref** interface, we need **Ref** to decide which atoms we need to select (for instance, in order to use the **chem.SomeRows** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
 
 ```go
-
-package main
-
-import (
-        "fmt"
-        "github.com/rmera/gochem"
-)
-
-func main() {
-        mol, err := chem.PdbRead("2c9v.pdb", true)
+func Two() {
+        mol, err := chem.PDBRead("2c9v.pdb", true)
         if err != nil {
                 panic(err.Error())
         }
@@ -215,11 +224,10 @@ func main() {
 
 }
 
-
 //Uses a reference (mol) and a residue name (3-letter code) and returns a list with the ID of those residues in the molecule.
 func SelectResidue(mol chem.Ref, residue string) []int {
         selected_residues := []int{} //we still dont select anything, so empty slice
-        prevmol := -1                //This is the index of the molecular ID of the last atom read (a meaningless negative number initially)
+        prevmol := -1 //This is the index of the molecular ID of the last atom read (a meaningless negative number initially)
         //it helps to make sure we process each molecule only once.
         for j := 0; j < mol.Len(); j++ {
                 if mol.Atom(j).Molid != prevmol && mol.Atom(j).Molname == residue {
@@ -231,28 +239,22 @@ func SelectResidue(mol chem.Ref, residue string) []int {
         return selected_residues
 }
 
+
 ```
 
 The SelectResidue  function takes a **Ref** interface and a residue name. It returns the ID of all residues with that name in the **Ref**. With this information, the function main calls the gochem function
-**Molecules2Atoms** which takes a list of residue (aka molecule) indexes and returns the indexes of all the atoms belonging to those residues. These indexes can be used, for instance, as an argument to **SomeRows** to obtain the coordinates of the atoms in the desired residues (first example workflow).
+**Molecules2Atoms** which takes a list of residue (aka molecule) indexes and returns the indexes of all the atoms belonging to those residues. These indexes can be used, for instance, as an argument to **SomeVecs** to obtain the coordinates of the atoms in the desired residues (first example workflow).
 
 
 ##Third example workflow.
 
 In this example we deal with trajectories and the Go _interface_ to represent them, **chem.Traj**. 
 The **Traj** interface allows to treat different kinds of trajectories in the same way. In the following example, only one line of the code would have to change if we wanted to process a DCD trajectory or a multiPDB instead of an XTC file. The most important function, ProcessTraj, is completely independent of the trajectory format.
+**Note: This example requires compilation with the folowing option: -tags "xtc", and you must have the xdrfile installed in you system and available to the compiler/linker**
 
 ```go
-
-package main
-
-import (
-        "fmt"
-        "github.com/rmera/gochem"
-)
-
-func main() {
-        traj, err := chem.MakeXtc("test.xtc")
+func Three() {
+        traj, err := chem.NewXTC("test.xtc")
         if err != nil {
                 panic(err.Error())
         }
@@ -262,17 +264,15 @@ func main() {
 //Obtains and prints the distance between atoms 2 and 10 (counting from zero) for each frame of trajectory
 //traj.
 func ProcessTraj(traj chem.Traj) {
-        atom10:=chem.EmptyCoords()
-        atom2:=chem.EmptyCoords()
-        coords:=chem.Zeros(traj.Len(),3)
+        coords := chem.ZeroVecs(traj.Len())
         for i := 0; ; i++ { //infinite loop, we only break out of it by using "break"
                 err := traj.Next(coords) //Obtain the next frame of the trajectory.
                 if err != nil && err.Error() != "No more frames" {
                         panic(err.Error())
                         break
                 } else if err == nil {
-                        atom10.RowView(coords,10)
-                        atom2.RowView(coords,2)
+                        atom10 := coords.VecView(10)
+                        atom2 := coords.VecView(2)
                         fmt.Println("Distance between the third and tenth atoms in the ", i+1, " frame: ", Distance(atom10, atom2), "A")
                 } else {
                         break //leave the loop if the trajectory is over (i.e. if we get a "No more frames" error when trying to read a new fram)
@@ -281,12 +281,13 @@ func ProcessTraj(traj chem.Traj) {
 }
 
 //Calculates and returns the distance between two atoms.
-func Distance(atom1, atom2 *CoordMatrix) float64 {
-        res := chem.Zeros(1,3)
-        res.Sub(at1, atom2)
-        return res.Norm(2)
+func Distance(atom1, atom2 *chem.VecMatrix) float64 {
+        res := chem.ZeroVecs(1)
+        res.Sub(atom1, atom2)
+        return res.Norm(0)
 }
+
 
 ```
 
-In the example, we use the **Next()** method of the interface **Traj**. This method reads the next frame in a trajectory. If we give it a pointer to a valid _CoordMatrix_ as an argument it will put the frame in that _CoordMatrix_. If we give it _nil_, it will discard it. In this case we are interested in all the frames, so we always call **Next** with the same valid _CoordMatrix_ object.
+In the example, we use the **Next()** method of the interface **Traj**. This method reads the next frame in a trajectory. If we give it a pointer to a valid **chem.VecMatrix** as an argument it will put the frame in that **chem.VecMatrix**. If we give it _nil_, it will discard it. In this case we are interested in all the frames, so we always call **Next** with the same valid **chem.VecMatrix** object. The coordinates in the **chem.VecMatrix** object are substituted for those of the next frame in every call to **Next**.
