@@ -53,7 +53,7 @@ go get -tags "plot" github.com/rmera/gochem
 
 #Basic information
 
-##A little Go reminder.
+##A little Go reminder
 
 This reminder is not a replacement for taking the tour of Go, or reading documentation. It mostly hopes to allow you not to have to go back to the documentation every second.  We do not explain Go here. We mostly give quick and dirty definitions, and rough equivalents in other programming languages, for key Go concepts used in the rest of this guide. The defined concepts are in logical, rather than in alphabetic order.
 
@@ -75,7 +75,7 @@ interface, it is said that the object _implements_ the interface.  For instance,
 The function will not know anything about the object, except that it has a Jump() method.
 
 
-##The basic types in goChem.
+##The basic types in goChem
 
 The library's core is one abstract type, the **chem.Ref** _interface_, which stores information of about a molecule which is not expected to change easily (mostly, atomic data other than coordinates), and a concrete type, **chem.VecMatrix**, which stores coordinates. **chem.VecMatrix**. The information stored in a **chem.Ref** interface is called the **Topology** of a molecule.
 
@@ -96,7 +96,7 @@ Most functions in goChem require both a **chem.VecMatrix** and a **chem.Ref** (o
 
 An additional type important in goChem is the **chem.Traj** _interface_. It represent a trajectory, or a collection of different geometries, or "frames" for the same molecule (for instance, the evolution in time of a molecule). As such, it consists of a collection of **chem.VecMatrix** objects. The main method of the **chem.Traj** _interface_ is the **Next** method, which allows to obtain the next frame (i.e. the next **chem.VecMatrix**)  of the trajectory.
 
-###The **chem.Molecule** type.
+###The **chem.Molecule** type
 
 The most important concrete implementation of the **chem.Ref** interface is the **chem.Molecule** type.
 This is the type that you will get when you use goChem to read a PDB or XYZ file. It describes a Molecule, including the coordinates and the atomic data.  
@@ -112,9 +112,9 @@ And you will have the coordinates (as a **chem.VecMatrix**) stored in the variab
 
 The **chem.Molecule** type contains also additional data: It contains the B-factor, or temperature factors for each state of a molecule (i.e. one B-factor set for each frame), if applicable (only PDB files contain B-factor information). 
 
-##Method implementation.
+##Method implementation
 
-###Normal method operation.
+###Normal method operation
 
 goChem aims to follow the style of the Go standard library and of the [gonum](https://www.github.com/gonum/matrix) set of libraries. For complex values (like atoms, coordinates and the like), the new value produced by the function is not returned, but instead is put in the _received_ or the method. This means that if we want to add two vectors A and B and put the result in the variable B we do NOT do the following:
 
@@ -220,7 +220,7 @@ molecule.Coords[0].SetVecs(coords2transform,indexes)  //Now the coordinates for
 Note that the coordinates of the system are ```molecule.Coords[0]``` (or ```mol.Coords[0]``` in the main example). The ```0``` index means that we are taking the coordinates from the first state (frame) of the system.
 
 
-##Second example workflow.
+##Second example workflow
 
 In the second example workflow we use a **Ref** interface to select atoms. Since everything except for the coordinates is stored in a **Ref** interface, we need **Ref** to decide which atoms we need to select (for instance, in order to use the **chem.SomeRows** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
 
@@ -267,7 +267,7 @@ The SelectResidue  function takes a **Ref** interface and a residue name. It ret
 **Molecules2Atoms** which takes a list of residue (aka molecule) indexes and returns the indexes of all the atoms belonging to those residues. These indexes can be used, for instance, as an argument to **SomeVecs** to obtain the coordinates of the atoms in the desired residues (first example workflow).
 
 
-##Third example workflow.
+##Third example workflow
 
 In this example we deal with trajectories and the Go _interface_ to represent them, **chem.Traj**. 
 The **Traj** interface allows to treat different kinds of trajectories in the same way. In the following example, only one line of the code would have to change if we wanted to process a DCD trajectory or a multiPDB instead of an XTC file. The most important function, ProcessTraj, is completely independent of the trajectory format.
