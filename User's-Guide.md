@@ -106,7 +106,7 @@ As for the coordinates,  **chem.Molecule** can contain the geometries for differ
 In **chem.Molecule**, the trajectory is stored in a _slice_ of **chem.VecMatrix**. The slice is in a field called Coords. This means that if you have a variable of type **chem.VecMatrix** called "A" and you want to obtain the first frame of the trajectory in "A" (which in many cases will be the only frame), you can use 
 the following line:
 ```go
- coords:=A.Coords[0]  //The method Add adds B and C, putting the result in A.
+ coords:=A.Coords[0]  
 ```
 And you will have the coordinates (as a **chem.VecMatrix**) stored in the variable "coord".
 
