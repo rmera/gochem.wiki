@@ -1,6 +1,6 @@
 #Introduction
 **NOTE: This guide applies to the new version of goChem, which is in the _devel_ branch of the repository.
-It does NOT apply to the current verion in the _master_ branch (although the changes are not too radicals). Very soon, the new version of goChem will be available in the _master_ branch. Meanwhile, if you want to use the new version, please git-clone the goChem repository by hand (instead of using go get) and switch to the _devel_ branch**
+It does NOT apply to the current verion in the _master_ branch (although the changes are not too radical). Very soon, the new version of goChem will be available in the _master_ branch. Meanwhile, if you want to use the new version, please git-clone the goChem repository by hand (instead of using go get) and switch to the _devel_ branch**
 
 This guide assumes you can program in the Go language. It's easy!
 Take the [Tour of go](http://tour.golang.org/), and 
@@ -37,7 +37,7 @@ Assuming that you have installed Go, the installation of goChem is very simple. 
 
 * Git
 * Mercurial (only if you need Ramachandran plots)
-* The xdrfile libraty from the GROMACS project, which is open-source and can be obtained [here](ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz) (only if you need to read XTC files).
+* The xdrfile library from the GROMACS project, which is open-source and can be obtained [here](ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz) (only if you need to read XTC files).
 
 If you need xdrfile, make sure that the include files and the library itself are available to the compiler/linker.
 
@@ -59,7 +59,7 @@ This reminder is not a replacement for taking the tour of Go, or reading documen
 * **Reference** A variable that does not have its own memory, but that points to the same memory as another variable. This means that if A is a reference to B, A uses little additional memory, and every change in A will be reflected in B, and viceversa (see **Slice**).
 
 * **Slice**. A slice is an array of objects, all of the same type. Its contents can be altered, and its length can vary.
-you can obtain sub-slices of a slice. This sub-slices will be slices too, and any change in the sub-slice will be reflected in the original slice, and vice-versa. Slices are equivalent to Python lists (except that all the elements must be of the same type).
+you can obtain sub-slices of a slice. This sub-slices will be slices too, and any change in the sub-slice will be reflected in the original slice, and viceversa. Slices are equivalent to Python lists (except that all the elements must be of the same type).
 
 * **Method**. Similar to in C++, Python, etc, a method is a function that is attached to a type.  If you have an object A of a type B, and type B has the method C, you can call the method C by doing:
 ```go
@@ -81,7 +81,7 @@ The library's core is one abstract type, the **chem.Ref** _interface_, which sto
 ###The **chem.Ref** _interface_
 The main object stored in a **chem.Ref** is the non-geometrical atomic data for all the atoms in a molecule (although other data such as total charge and total multiplicity is also stored). The atomic data  for each atom is stored in the type **chem.Atom**. 
 
-It could be said that a **chem.Ref** is little more than a collection of **chem.Atoms** with a little metadata, and several _methods_ to view and manipulate the **chem.Atom** collection. As with every Go _interface_, you interact with a **chem.Ref** only via the exposed _methods_. 
+It could be said that a **chem.Ref** is little more than a collection of **chem.Atoms** with a little meta-data, and several _methods_ to view and manipulate the **chem.Atom** collection. As with every Go _interface_, you interact with a **chem.Ref** only via the exposed _methods_. 
 
 It is important to notice that there are several interfaces that contain 
 some of the methods of **chem.Ref** allowing a more limited interaction with the atoms (read-only, write-only, etc.)
@@ -157,7 +157,7 @@ All examples in this chapter can be downloaded, along with the data they need to
 
 ##First example workflow
 
-The work made on a typical small goChem program could be sumarized in the following steps:
+The work made on a typical small goChem program could be summarized in the following steps:
 
 
 * Load a system from a PDB or XYZ file, obtaining a chem.Molecule.
@@ -198,17 +198,17 @@ func One() {
 ```
 
 The most important functions used in this program are the methods **.SomeVecs()** and **.SetVecs()**.
-The first function takes a **chem.VecMatrix** and a _slice_ of indexes (type int, starting from zero) and will put in the receiver a new matrix made from the rows corresponding to the indexes given, in the order given. In this way, first a **chem.VecMatrix** of the appropiate size, and filled with zeroes is produced by the function **chem.ZeroVecs**. After calling **SomeVecs** the zeroes in the matrix are replaced by the coordinates of the atoms of interest.
+The first function takes a **chem.VecMatrix** and a _slice_ of indexes (type int, starting from zero) and will put in the receiver a new matrix made from the rows corresponding to the indexes given, in the order given. In this way, first a **chem.VecMatrix** of the appropriate size, and filled with zeroes is produced by the function **chem.ZeroVecs**. After calling **SomeVecs** the zeroes in the matrix are replaced by the coordinates of the atoms of interest.
 
 After transforming the coordinates obtained with **SomeVecs**, it is common to use **SetVecs**, with the same _slice_ used by **SomeVecs**, to replace the modified coordinates into the original coordinates Notice that goChem uses Angstroms as units of length. Summarizing:
 
 ```go
 coords2transform:=chem.ZeroVecs(3) //We reserve space for the coordinates we are about to get.
 indexes:=[]int{0,1,4}
-coords2transform.SomeVecs(mollecule.Coods[0],indexes) //coords2transform contains a matrix with copies of
+coords2transform.SomeVecs(molecule.Coods[0],indexes) //coords2transform contains a matrix with copies of
 // the coordinates for atoms 0, 1 and 4 of molecule.
 
-coords2transform:=RandomTransformationFunction(coords2transform)  //coords2transform have been modified.
+coords2transform:=RandomTransformationFunction(coords2transform)  //coords2transform has been modified.
 //the corresponding coordinates in mollecule have not been altered.
 
 molecule.Coords[0].SetVecs(coords2transform,indexes)  //Now the coordinates for
@@ -221,7 +221,7 @@ Note that the coordinates of the system are ```molecule.Coords[0]``` (or ```mol.
 
 ##Second example workflow
 
-In the second example workflow we use a **Ref** interface to select atoms. Since everything except for the coordinates is stored in a **Ref** interface, we need **Ref** to decide which atoms we need to select (for instance, in order to use the **chem.SomeRows** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
+In the second example workflow we use a **Ref** interface to select atoms. Since everything except for the coordinates is stored in a **Ref** interface, we need **Ref** to decide which atoms we need to select (for instance, in order to use the **chem.SomeVecs** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
 
 ```go
 func Two() {
