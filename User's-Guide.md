@@ -45,9 +45,23 @@ Having the needed software, the only command you need to issue is:
 
 **go get github.com/rmera/gochem**
 
-To have goChem installed in your machine. In order to have support for Ramachandran plots, you need, in addition, the following command:
+To have basic goChem installed in your machine. For interaction with QM packages, you need:
 
-**go get -tags "plot" github.com/rmera/gochem**
+**go get github.com/rmera/gochem/qm**
+
+In order to have support for Ramachandran plots:
+
+**go get github.com/rmera/gochem/chemplot**
+
+To read DCD trajectories:
+
+**go get github.com/rmera/gochem/dcd**
+
+Finally, to read XTC trajectories:
+
+**go get github.com/rmera/gochem/chemplot**
+
+Remember that the last package requires the GROMACS xdrfile library.
 
 
 #Basic information
@@ -274,7 +288,7 @@ The **Traj** interface allows to treat different kinds of trajectories in the sa
 
 ```go
 func Three() {
-        traj, err := chem.NewXTC("test.xtc")
+        traj, err := xtc.NewXTC("test.xtc")
         if err != nil {
                 panic(err.Error())
         }
