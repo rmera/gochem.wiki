@@ -284,11 +284,11 @@ The SelectResidue  function takes a **Ref** interface and a residue name. It ret
 
 In this example we deal with trajectories and the Go _interface_ to represent them, **chem.Traj**. 
 The **Traj** interface allows to treat different kinds of trajectories in the same way. In the following example, only one line of the code would have to change if we wanted to process a DCD trajectory or a multiPDB instead of an XTC file. The most important function, ProcessTraj, is completely independent of the trajectory format.
-**Note: This example requires compilation with the folowing option: -tags "xtc", and you must have the xdrfile installed in you system and available to the compiler/linker**
+**Note: In addition to github/rmera/gochem, you need to import github.com/rmera/gochem/xtc in order to compile this example. The xdrfile library from GROMACS is also required**
 
 ```go
 func Three() {
-        traj, err := xtc.NewXTC("test.xtc")
+        traj, err := xtc.New("test.xtc")
         if err != nil {
                 panic(err.Error())
         }
