@@ -41,11 +41,11 @@ Assuming that you have installed Go, the installation of goChem is very simple. 
 
 If you need xdrfile, make sure that the include files and the library itself are available to the compiler/linker.
 
-Having the needed software, the only command you need to issue is:
+Having the needed software, the command you need to issue to have the basic goChem installed in your machine is:
 
 **go get github.com/rmera/gochem**
 
-To have basic goChem installed in your machine. For interaction with QM packages, you need:
+For interaction with QM packages, you need:
 
 **go get github.com/rmera/gochem/qm**
 
@@ -59,21 +59,20 @@ To read DCD trajectories:
 
 Finally, to read XTC trajectories:
 
-**go get github.com/rmera/gochem/chemplot**
+**go get github.com/rmera/gochem/xtc**
 
-Remember that the last package requires the GROMACS xdrfile library.
+Remember that the xtc package requires the GROMACS xdrfile library.
 
 
 #Basic information
 
 ##A little Go reminder
 
-This reminder is not a replacement for taking the tour of Go, or reading documentation. It mostly hopes to allow you not to have to go back to the documentation every second.  We do not explain Go here. We mostly give quick and dirty definitions, and rough equivalents in other programming languages, for key Go concepts used in the rest of this guide. The defined concepts are in logical, rather than in alphabetic order.
+This reminder is not a replacement for taking the tour of Go, or reading documentation. It mostly hopes to allow you not to have to go back to the documentation every second.  We do not explain Go here. We mostly give quick and dirty definitions, and rough equivalents in other programming languages for key Go concepts used in the rest of this guide. The defined concepts are in logical, rather than in alphabetic order.
 
-* **Reference** A variable that does not have its own memory, but that points to the same memory as another variable. This means that if A is a reference to B, A uses little additional memory, and every change in A will be reflected in B, and viceversa (see **Slice**).
+* **Reference** A variable that does not have its own memory, but points to the same memory as another variable. This means that if A is a reference to B, A uses little additional memory, and every change in A will be reflected in B, and viceversa (see **Slice**).
 
-* **Slice**. A slice is an array of objects, all of the same type. Its contents can be altered, and its length can vary.
-you can obtain sub-slices of a slice. This sub-slices will be slices too, and any change in the sub-slice will be reflected in the original slice, and viceversa. Slices are equivalent to Python lists (except that all the elements must be of the same type).
+* **Slice**. A slice is an array of objects, all of the same type. Its contents can be altered, and its length can vary. you can obtain sub-slices of a slice. This sub-slices will be slices too, and any change in the sub-slice will be reflected in the original slice, and viceversa. Slices are equivalent to Python lists (except that all the elements must be of the same type).
 
 * **Method**. Similar to in C++, Python, etc, a method is a function that is attached to a type.  If you have an object A of a type B, and type B has the method C, you can call the method C by doing:
 ```go
