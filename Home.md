@@ -53,11 +53,13 @@ can be superimposed.
         distributors). Interfacing gochem to other QM codes is fairly simple.
 
 #Installation
-After you have installed the Go toolchain and set up the environment variables ([instructions here](http://golang.org/doc/install)), you can install gochem by simply typing the following on a terminal:
+After you have installed the Go toolchain and set up the environment variables ([instructions here](http://golang.org/doc/install)), you can install the basic goChem library by simply typing the following on a terminal:
 
 **go get github.com/rmera/gochem**
 
-Notice that you also need to have git and mercurial installed on your machine (mercurial is required by the [Plotinum](http://code.google.com/p/plotinum/) library).
+If you want to install the other components of the library, a few more "go get" commands are needed.
+Take a look at the [user's guide](https://github.com/rmera/gochem/wiki/User's-Guide) for more info.
+ 
 
 #Documentation
 The [User's guide](https://github.com/rmera/gochem/wiki/User's-Guide) is a work in progress, but it already contains some explanations and examples.
