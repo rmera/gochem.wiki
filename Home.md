@@ -5,7 +5,7 @@ Gochem  development started at the [Laboratory for instruction in Swedish](http:
 
 The developer is Dr. Raúl Mera Adasme. 
 
-Gochem contains contributions from Prof. Verónica Jimenez C. (Universidad de Concepción, Chile) and Doc. Janne Pesonen. It has been developed under Doc. Pesonen's and Prof. Dage Sundholm's advice.
+Gochem contains contributions from Doc. Janne Pesonen. The superimposing function was implemented with help from  Prof. Verónica Jimenez C. (Universidad de Concepción, Chile). Advice from Prof. Dr. Dage Sundholm is gratefully acknowledged.
 
 _The developer dedicates his effort to the long life of the Ven. Khenpo Phuntzok Tenzin Rinpoche._
 
@@ -65,18 +65,6 @@ The [User's guide](https://github.com/rmera/gochem/wiki/User's-Guide) is a work 
 The types, functions, etc. of gochem can be found in the corresponding [GoDoc](http://godoc.org) page:
 
 [Gochem at GoDoc](http://godoc.org/github.com/rmera/gochem)
-
-
-
-
-# Example programs
-Some simple programs are provided, with an explanation, to illustrate the usage of gochem.
-
-[Superimposing two structures.](https://github.com/rmera/gochem/wiki/Super)
-
-[Analysis on the moment of inertia tensor of a molecule.](https://github.com/rmera/gochem/wiki/Moment-tensor-analysis)
-
-[Geometry manipulation and QM-calculations input building.](https://github.com/rmera/gochem/wiki/Geometry-manipulations-and-QM-input-building)
 
 
 #Disclaimer
