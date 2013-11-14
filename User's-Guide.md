@@ -5,9 +5,9 @@ Take the [Tour of go](http://tour.golang.org/), and
 you will be pretty much ready to start. You can also go to [golang.org](http://www.golang.org) for more documentation. In this guide, Go "slang" words are written in _italics_.
 Names of gochem types and functions are written in **bold face**, at least the first time they are mentioned.
 
-##What is gochem?
+##What is goChem?
 
-Gochem is a library for chemistry, especially computational 
+goChem is a library for chemistry, especially computational 
 biochemistry, in go. It provides structures for handling atoms and 
 molecules, reading/writing some common formats (currently xyz, pdb, 
 xtc and dcd), functions for geometrical analysis and manipulation of molecules, and functions for interaction with several quantum chemistry programs.
@@ -16,15 +16,6 @@ xtc and dcd), functions for geometrical analysis and manipulation of molecules, 
 
 * Simplicity (of the code).
 * Readability.
-* Assume that users can code (dont overcomplicate the code with 
-	zillion simplifying functions. When some of these are provided 
-	they should be separated from the rest.) The helper functions 
-	provided are to be clearly identified and isolated from the core
-	of the library.
-* Try to avoid the need for users to know gonum as much as possible
-	-Supply convenience functions to deal with coordinates.
-	-Of course users wanting to code calculations will need gonum 
-	functions anyway.
 * Fast and light
 * Concurrent when possible and necessary
 * Easy to extend
@@ -33,9 +24,9 @@ xtc and dcd), functions for geometrical analysis and manipulation of molecules, 
 #Installation 
 Assuming that you have installed Go, the installation of goChem is very simple. In addition to Go, you need to have the following installed:
 
-* Git
-* Mercurial (only if you need Ramachandran plots)
-* The xdrfile library from the GROMACS project, which is open-source and can be obtained [here](ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz) (only if you need to read XTC files).
+* Git.
+* Mercurial (only if you need Ramachandran plots).
+* The xdrfile library from the GROMACS project, which is open-source and can be obtained [here].(ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz) (only if you need to read XTC files).
 
 If you need xdrfile, make sure that the include files and the library itself are available to the compiler/linker.
 
