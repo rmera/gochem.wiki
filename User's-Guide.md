@@ -1,6 +1,4 @@
 #Introduction
-**NOTE: This guide applies to the new version of goChem, which is in the _devel_ branch of the repository.
-It does NOT apply to the current verion in the _master_ branch (although the changes are not too radical). Very soon, the new version of goChem will be available in the _master_ branch. Meanwhile, if you want to use the new version, please git-clone the goChem repository by hand (instead of using go get) and switch to the _devel_ branch**
 
 This guide assumes you can program in the Go language. It's easy!
 Take the [Tour of go](http://tour.golang.org/), and 
