@@ -73,6 +73,12 @@ The types, functions, etc. of gochem can be found in the corresponding [GoDoc](h
 
 [Gochem at GoDoc](http://godoc.org/github.com/rmera/gochem)
 
+#Examples
+A few practical examples of goChem's usage.
+
+[Moment tensor analysis.](https://github.com/rmera/gochem/wiki/Moment-tensor-analysis)
+
+[Geometry manipulation and QM input building.](https://github.com/rmera/gochem/wiki/Geometry-manipulations-and-QM-input-building)
 
 #Disclaimer
 
