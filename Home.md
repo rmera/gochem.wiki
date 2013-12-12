@@ -80,6 +80,8 @@ A few practical examples of goChem's usage.
 
 [Geometry manipulation and QM input building.](https://github.com/rmera/gochem/wiki/Geometry-manipulations-and-QM-input-building)
 
+[Aligning a given plane with the XY plane.] (https://github.com/rmera/gochem/wiki/Plane)
+
 #Disclaimer
 
 Copyright 2012 Raúl Mera Adasme.
