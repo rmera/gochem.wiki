@@ -26,7 +26,7 @@ Assuming that you have installed Go, the installation of goChem is very simple. 
 
 * Git.
 * Mercurial (only if you need Ramachandran plots).
-* The xdrfile library from the GROMACS project, which is open-source and can be obtained [here].(ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz) (only if you need to read XTC files).
+* The xdrfile library from the [GROMACS](http://www.gromacs.org) project, which is open-source and can be obtained [here](ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz) (only if you need to read XTC files).
 
 If you need xdrfile, make sure that the include files and the library itself are available to the compiler/linker.
 
@@ -57,11 +57,11 @@ Remember that the xtc package requires the GROMACS xdrfile library.
 
 ##A little Go reminder
 
-This reminder is not a replacement for taking the tour of Go, or reading documentation. It mostly hopes to allow you not to have to go back to the documentation every second.  We do not explain Go here. We mostly give quick and dirty definitions, and rough equivalents in other programming languages for key Go concepts used in the rest of this guide. The defined concepts are in logical, rather than in alphabetic order.
+This reminder is not a replacement for taking the tour of Go, or reading documentation. It hopes to save you from having to go back to the documentation every second.  We do not explain Go here. We mostly give quick and dirty definitions, and rough equivalents in other programming languages for key Go concepts used in the rest of this guide. The defined concepts are in logical, rather than in alphabetic order.
 
 * **Reference** A variable that does not have its own memory, but points to the same memory as another variable. This means that if A is a reference to B, A uses little additional memory, and every change in A will be reflected in B, and viceversa (see **Slice**).
 
-* **Slice**. A slice is an array of objects, all of the same type. Its contents can be altered, and its length can vary. you can obtain sub-slices of a slice. This sub-slices will be slices too, and any change in the sub-slice will be reflected in the original slice, and viceversa. Slices are equivalent to Python lists (except that all the elements must be of the same type).
+* **Slice**. A slice is an array of objects, all of the same type. Its contents can be altered, and its length can vary. You can obtain sub-slices of a slice. This sub-slices will be slices too, and any change in the sub-slice will be reflected in the original slice, and viceversa. Slices are equivalent to Python lists (except that all the elements must be of the same type).
 
 * **Method**. Similar to in C++, Python, etc, a method is a function that is attached to a type.  If you have an object A of a type B, and type B has the method C, you can call the method C by doing:
 ```go
@@ -71,17 +71,17 @@ In this case, A is said to be the _receiver_ of the method.
 
 * **Receiver**. An object on which a method is called (see above).
 
-* **Interface**. An interface is an abstract type. It defines a set of methods. If any object has the methods defined in the
+* **Interface**. An interface is an abstract type. It defines a set of methods. If any object has the methods defined by the
 interface, it is said that the object _implements_ the interface.  For instance, if you define an interface called Jumper which defines only the method Jump(), and then define a function that takes a Jumper interface as argument, it means that this function will accept any object that has a Jump() method.
 The function will not know anything about the object, except that it has a Jump() method.
 
 
 ##The basic types in goChem
 
-The library's core is one abstract type, the **chem.Ref** _interface_, which stores information of about a molecule which is not expected to change easily (mostly, atomic data other than coordinates), and a concrete type, **chem.VecMatrix**, which stores coordinates. **chem.VecMatrix**. The information stored in a **chem.Ref** interface is called the **Topology** of a molecule.
+The library's core is one abstract type, the **chem.Ref** _interface_, which, for a given molecule, stores information which is not expected to change easily (mostly, atomic data other than coordinates), and a concrete type, **chem.VecMatrix**, which stores coordinates. The information stored in a **chem.Ref** interface is called the **Topology** of a molecule.
 
 ###The **chem.Ref** _interface_
-The main object stored in a **chem.Ref** is the non-geometrical atomic data for all the atoms in a molecule (although other data such as total charge and total multiplicity is also stored). The atomic data  for each atom is stored in the type **chem.Atom**. 
+The main object stored in a **chem.Ref** is the non-geometrical atomic data for all the atoms in a molecule (although other data such as total charge and multiplicity is also stored). The atomic data for each atom is stored in the type **chem.Atom**. 
 
 It could be said that a **chem.Ref** is little more than a collection of **chem.Atoms** with a little meta-data, and several _methods_ to view and manipulate the **chem.Atom** collection. As with every Go _interface_, you interact with a **chem.Ref** only via the exposed _methods_. 
 
