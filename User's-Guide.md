@@ -75,7 +75,7 @@ In this case, A is said to be the _receiver_ of the method.
 interface, it is said that the object _implements_ the interface.  For instance, if you define an interface called Jumper which defines only the method Jump(), and then define a function that takes a Jumper interface as argument, it means that this function will accept any object that has a Jump() method.
 The function will not know anything about the object, except that it has a Jump() method.
 
-##goChem units.
+##goChem units
 goChem uses Angstroms for distance and radians for angles.
 
 ##The basic types in goChem
