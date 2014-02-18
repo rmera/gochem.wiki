@@ -6,7 +6,7 @@ Note that the calculation settings are defined once and used as many times as ne
 
 The reference for the methods and the basis sets used in this example can be found in the [ORCA manual](http://www.mpibac.mpg.de/bac/logins/neese/description.php).
 
-Note: Gochem can now also interact with the ab initio program [Turbomole](http://www.cosmologic.com) and the semiempirical program [Mopac](http://openmopac.net/).
+Note: Gochem can now also interact with the ab initio programs [Turbomole](http://www.cosmologic.com) and [NWChem](http://www.nwchem-sw.org), as with the semiempirical program [Mopac](http://openmopac.net/).
 
 
 
