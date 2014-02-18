@@ -49,9 +49,10 @@ can be superimposed.
 10.  Calculates and draws Ramachandran plots (uses the Plotinum library).
         for an aminoacidic chain or a subset of it.
 
-11.  Generates input for, run and recover results from QM calculations
-	with Turbomole, Orca and MOPAC (which must be obtained independently from their respective     
-        distributors). Interfacing gochem to other QM codes is fairly simple.
+11.  Generates input for, run and recover results from QM calculations with
+        Turbomole, Orca, NWChem and MOPAC (which must be obtained independently 
+        from their respective distributors). Interfacing gochem to other QM 
+        codes is fairly simple.
 
 12.	Implements a JSON interface that allows easy communication of goChem
 	programs with the PyMOL visualization program (www.pymol.org)
