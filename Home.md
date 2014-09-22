@@ -41,15 +41,15 @@ can be superimposed.
 
 	*The latter is implemented using Clifford algebra and, as a 
 	legacy version, Euler angles and rotation matrices (math for the 
-	Cliffor algebra implementation by Doc. Dr. Janne Pesonen). 
+	Clifford algebra implementation by Doc. Dr. Janne Pesonen). 
 	The Clifford algebra implementation is concurrent. In general, 
 	Clifford algebra is mathematically better behaving than Euler 
 	angles, which are not defined for certain rotations.*
 
-10.  Calculates and draws Ramachandran plots (uses the Plotinum library).
+10.  Calculates and draws Ramachandran plots (uses the Plotinum library)
         for an aminoacidic chain or a subset of it.
 
-11.  Generates input for, run and recover results from QM calculations with
+11.  Generates input for, runs and recovers results from QM calculations with
         Turbomole, Orca, NWChem and MOPAC (which must be obtained independently 
         from their respective distributors). Interfacing gochem to other QM 
         codes is fairly simple.
