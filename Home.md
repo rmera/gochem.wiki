@@ -1,7 +1,7 @@
 ![chemistry gopher](https://raw.github.com/rmera/gochem/master/images/gopherweb.png) 
 
 Gochem is an open source (LGPL2.1) library for chemistry, with some emphasis on computational biochemistry, written in the Go programing language. 
-Gochem  development started at the [Laboratory for instruction in Swedish](http://www.chem.helsinki.fi), Department of Chemistry, University of Helsinki, Finland.  It is currently developed at [Prof. Ochsenfeld's Theoretical Chemistry group] (http://www.cup.uni-muenchen.de/pc/ochsenfeld/), Ludwig Maximilan University, Munich, Germany.
+Gochem  development started at the [Laboratory for instruction in Swedish](http://www.chem.helsinki.fi), Department of Chemistry, University of Helsinki, Finland.
 
 The developer is Dr. Raúl Mera Adasme. 
 
@@ -15,9 +15,9 @@ _The developer dedicates his effort to the long life of the Ven. Khenpo Phuntzok
 3.  Reads XTC and DCD trajectory files, both sequentially and concurrently.
 
 2.  Superimposes molecules (especially adequate for non-proteins since  
-doesn't use sequence information). The user specify what 
-atoms to use for the superimposing transformation calculation. 
-Then all the atoms will be superimposed accordingly This means that non-identical molecules
+doesn't use sequence information). The user specifies what 
+atoms from each molecule are to be use for the superimposing transformation calculation. 
+Then all the atoms will be superimposed accordingly. This means that non-identical molecules
 can be superimposed.
 
 4.  Calculates RMSD between sets of coordinates.
@@ -27,7 +27,7 @@ can be superimposed.
 
 6.  Allows to replace selected coordinates for a new set.
 
-7.  Calculates moment tensor and elipsoid of inertia--related properties 
+7.  Calculates moment tensor and ellipsoid of inertia-related properties 
 
 8.  The Molecule object implements the sort.Interface interface, 
     so atoms can easily be sorted by b-factors.
@@ -50,7 +50,7 @@ can be superimposed.
         for an aminoacidic chain or a subset of it.
 
 11.  Generates input for, runs and recovers results from QM calculations with
-        Turbomole, Orca, NWChem and MOPAC (which must be obtained independently 
+        Orca, NWChem and MOPAC (which must be obtained independently 
         from their respective distributors). Interfacing gochem to other QM 
         codes is fairly simple.
 
