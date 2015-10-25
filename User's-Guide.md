@@ -92,7 +92,8 @@ The goChem library consists of several packages, but two of them form the core o
 ### The **v3** package.
  This package which takes care of the spacial coordinates of molecules and the math related to that. Basically, the v3 package implements one type: **v3.Matrix**. **v3.Matrix** describes a Nx3 matrix, used by goChem to store cartesian coordinates for N atoms. The **v3.Matrix** type implements most interfaces defined in [gonum/matrix](https://www.github.com/gonum/matrix), and the v3 package depends on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library.
 
-### The **chem** package with is the library itself with everything that is not directly dependend on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library.
+### The **chem** package.
+ This package contains the core functionality of the library which is not not directly dependend on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library. 
 The **chem** package contains types for atoms, molecules and trajectories as well as functions to manipulate them.
 
 Other packages for specific functions are available, such as the **qm** package for interacting with quantum chemistry programs and the **plot** package to produce Ramachandran plots of proteins.
