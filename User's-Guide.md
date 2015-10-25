@@ -58,9 +58,7 @@ Note also that goChem depends on the gonum library. This library does not have a
 we do not vendor it for our library. Hence, the previous steps or the compilation/excecution of goChem programs
 may fail if a commit in gonum has changed the API from when we tested. Regarding this problem we do thwo things.
 a) We try to update to the latest gonum API as often as we can, which is not really so often.
-b) We provide a file called "other_info" that contains the hash of the gonum/matrix/mat64 commit object in the 
-hope that it helps getting a program to run (assuming mat64 dependences are unchanges one can git clone gonum/matrix/mat64
-and checkout the commit in question). 
+b) We provide a file called "other_info" that contains the hash of the commit objects for the needed gonum repos, which, given some git experience, should allow things to work (one can clone the needed repos and checkout the commits indicated in other_info).
 
 #Basic information
 
@@ -89,9 +87,10 @@ goChem uses Angstroms for distance and radians for angles.
 
 ##The Core goChem packages
 
-the goChem library consists of several packages, but two of them form the core of the library, which are used in basically every functionality.
+The goChem library consists of several packages, but two of them form the core of the library, which are used in basically every functionality.
 
-### The **v3** package, which takes care of the spacial coordinates of molecules and the math related to that. Basically, the v3 package implements one type: **v3.Matrix**. **v3.Matrix** describes a Nx3 matrix, used by goChem to store cartesian coordinates for N atoms. The **v3.Matrix** type implements most interfaces defined in [gonum/matrix](https://www.github.com/gonum/matrix), and the v3 package depends on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library.
+### The **v3** package.
+ This package which takes care of the spacial coordinates of molecules and the math related to that. Basically, the v3 package implements one type: **v3.Matrix**. **v3.Matrix** describes a Nx3 matrix, used by goChem to store cartesian coordinates for N atoms. The **v3.Matrix** type implements most interfaces defined in [gonum/matrix](https://www.github.com/gonum/matrix), and the v3 package depends on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library.
 
 ### The **chem** package with is the library itself with everything that is not directly dependend on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library.
 The **chem** package contains types for atoms, molecules and trajectories as well as functions to manipulate them.
