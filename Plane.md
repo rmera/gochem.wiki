@@ -46,7 +46,30 @@ func main() {
 	mol.Coords[0], _, _ = chem.MassCenter(mol.Coords[0], some, nil)
 	//As we changed the atomic positions, must extract the plane-defining atoms again.
 	some.SomeVecs(mol.Coords[0], indexes)
-	
+	//The strategy is: Take the normal to the plane of the molecule (os molecular subset), and rotate it until it matches the Z-axis
+	//This will mean that the plane of the molecule will now match the XY-plane.
+	best, err := chem.BestPlane(some, nil)
+	if err != nil {
+		panic(err.Error())
+	}
+	z, _ := v3.NewMatrix([]float64{0, 0, 1})
+	zero, _ := v3.NewMatrix([]float64{0, 0, 0})
+	fmt.Fprintln(os.Stderr, "Best  Plane", best, z, indexes)
+	axis := v3.Zeros(1)
+	axis.Cross(best, z)
+	fmt.Fprintln(os.Stderr, "axis", axis)
+	//The main part of the program, where the rotation actually happens. Note that we rotate the whole
+	//molecule, not just the planar subset, this is only used to calculate the rotation angle.
+	mol.Coords[0], err = chem.RotateAbout(mol.Coords[0], zero, axis, chem.Angle(best, z))
+	if err != nil {
+		panic(err.Error())
+	}
+	//Now we write the rotated result.
+	final, err := chem.XYZStringWrite(mol.Coords[0], mol)
+	fmt.Print(final)
+	fmt.Fprintln(os.Stderr, err)
+}
+
 ```
 
 In the first lines we read the input (using the [scu](https://www.github.com/rmera/scu) library for the atomic indexes file). The molecule is centred in the mean of the atoms that will be used to calculate the plane. As the method SomeVecs produces a copy of the original vectors, when the originals have changed it is necesary to use it again to obtain the updated versions.
