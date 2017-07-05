@@ -6,7 +6,7 @@ Note that the calculation settings are defined once and used as many times as ne
 
 The reference for the methods and the basis sets used in this example can be found in the [ORCA manual](http://www.mpibac.mpg.de/bac/logins/neese/description.php).
 
-Note: Gochem can now also interact with the ab initio programs [Turbomole](http://www.cosmologic.com) and [NWChem](http://www.nwchem-sw.org), as with the semiempirical program [Mopac](http://openmopac.net/).
+Note: goChem can now also interact with the ab initio programs [Turbomole](http://www.cosmologic.com) and [NWChem](http://www.nwchem-sw.org), as with the semiempirical program [Mopac](http://openmopac.net/).
 
 
 
@@ -70,5 +70,5 @@ func main() {
 
 ```
 
-##Disclaimer
-Gochem only provides a convenient way to produce input for the ORCA program. Obtaining the software,  complying with its license terms (as with any other third party software's license terms), and citing the corresponding publications for the methods used, are exclusively your (the final user's) responsibilities. 
+## Disclaimer
+goChem only provides a convenient way to produce inputs for the ORCA program. As with any other third-party program, obtaining the software,  complying with its license terms, and citing the corresponding publications for the methods used, are exclusively your (the final user's) responsibilities. 
