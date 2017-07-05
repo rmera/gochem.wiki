@@ -9,7 +9,7 @@ Gochem contains contributions from Doc. Janne Pesonen. The superimposing functio
 
 _The developer dedicates his effort to the long life of the Ven. Khenpo Phuntzok Tenzin Rinpoche._
 
-#Current capabilities
+# Current capabilities
 1.  Reads/writes PDB and XYZ files.
 
 3.  Reads XTC and DCD trajectory files, both sequentially and concurrently.
@@ -58,7 +58,7 @@ can be superimposed.
 	programs with the PyMOL visualization program (www.pymol.org)
 
 
-#Installation
+# Installation
 After you have installed the Go toolchain and set up the environment variables ([instructions here](http://golang.org/doc/install)), you can install the basic goChem library by simply typing the following on a terminal:
 
 **go get github.com/rmera/gochem**
@@ -67,23 +67,23 @@ If you want to install the other components of the library, a few more "go get" 
 Take a look at the [user's guide](https://github.com/rmera/gochem/wiki/User's-Guide) for more info.
  
 
-#Documentation
+# Documentation
 The [User's guide](https://github.com/rmera/gochem/wiki/User's-Guide) is a work in progress, but it already contains some explanations and examples.
 
 The types, functions, etc. of gochem can be found in the corresponding [GoDoc](http://godoc.org) page:
 
 [Gochem at GoDoc](http://godoc.org/github.com/rmera/gochem)
 
-#Examples
+# Examples
 A few practical examples of goChem's usage.
 
 [Moment tensor analysis.](https://github.com/rmera/gochem/wiki/Moment-tensor-analysis)
 
 [Geometry manipulation and QM input building.](https://github.com/rmera/gochem/wiki/Geometry-manipulations-and-QM-input-building)
 
-[Aligning a given plane with the XY plane.] (https://github.com/rmera/gochem/wiki/Plane)
+[Aligning a given plane with the XY plane.](https://github.com/rmera/gochem/wiki/Plane)
 
-#Disclaimer
+# Disclaimer
 
 Copyright 2012 Raúl Mera Adasme.
 
@@ -99,4 +99,4 @@ GNU General Public License for more details.
 
 See <http://www.gnu.org/licenses/> for more information.
 
-The gochem mascot is a modification by Sebastian Franchini of the Go programing language mascot, by Renée French.
+The goChem mascot is a modification by Sebastian Franchini of the Go programming language mascot, by Renée French.
