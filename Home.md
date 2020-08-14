@@ -1,9 +1,8 @@
 ![chemistry gopher](https://raw.github.com/rmera/gochem/master/images/gopherweb.png) 
 
-Gochem is an open source (LGPL2.1) library for chemistry, with some emphasis on computational biochemistry, written in the Go programing language. 
-Gochem  development started at the [Laboratory for instruction in Swedish](http://www.chem.helsinki.fi), Department of Chemistry, University of Helsinki, Finland.
+goChem is an open source (LGPL2.1) library for chemistry, with some emphasis on computational biochemistry, written in the Go programing language. 
 
-The developer is Dr. Raúl Mera Adasme. 
+The developer is Prof. Raúl Mera Adasme, from the University of Santiago de Chile (USACH).
 
 Gochem contains contributions from Doc. Janne Pesonen. The superimposing function was implemented with help from  Prof. Verónica Jimenez C. (Universidad de Concepción, Chile). Advice from Prof. Dr. Dage Sundholm is gratefully acknowledged.
 
@@ -32,30 +31,29 @@ can be superimposed.
 8.  The Molecule object implements the sort.Interface interface, 
     so atoms can easily be sorted by b-factors.
 
-9.  Axis manipulation.         
+9.  Several Axis manipulation.         
 	+ Align a vector with the Z axis.
 	+ Rotate around the Z axis until the xy projection of a vector becomes 
 	the Y axis.
 	+ Rotate a sub-group of atoms in a molecule using any 2 coordinates as
         the rotation axis.
 
-	*The latter is implemented using Clifford algebra and, as a 
-	legacy version, Euler angles and rotation matrices (math for the 
-	Clifford algebra implementation by Doc. Dr. Janne Pesonen). 
+	*Rotations are implemented using Geometric (Clifford) algebra.
 	The Clifford algebra implementation is concurrent. In general, 
 	Clifford algebra is mathematically better behaving than Euler 
 	angles, which are not defined for certain rotations.*
 
-10.  Calculates and draws Ramachandran plots (uses the Plotinum library)
-        for an aminoacidic chain or a subset of it.
+10.  Calculates and draws Ramachandran plots for an aminoacidic chain or a subset of it.
 
 11.  Generates input for, runs and recovers results from QM calculations with
-        Orca, NWChem and MOPAC (which must be obtained independently 
+        Orca, NWChem, MOPAC and xtb (which must be obtained independently 
         from their respective distributors). Interfacing gochem to other QM 
         codes is fairly simple.
 
 12.	Implements a JSON interface that allows easy communication of goChem
-	programs with the PyMOL visualization program (www.pymol.org)
+	programs with Python scripts via UNIX pipes. This allows the use of
+        goChem for writing [PyMOL](www.pymol.org) plugins (see the [goPyMOL](https://github.com/rmera/gopymol)
+        repo).
 
 
 # Installation
@@ -68,7 +66,7 @@ Take a look at the [user's guide](https://github.com/rmera/gochem/wiki/User's-Gu
  
 
 # Documentation
-The [User's guide](https://github.com/rmera/gochem/wiki/User's-Guide) is a work in progress, but it already contains some explanations and examples.
+The [User's guide](https://github.com/rmera/gochem/wiki/User's-Guide) is a work in progress, contains some explanations and examples.
 
 The types, functions, etc. of gochem can be found in the corresponding [GoDoc](http://godoc.org) page:
 
@@ -77,7 +75,7 @@ The types, functions, etc. of gochem can be found in the corresponding [GoDoc](h
 # Examples
 A few practical examples of goChem's usage.
 
-[Moment tensor analysis.](https://github.com/rmera/gochem/wiki/Moment-tensor-analysis)
+[Moment tensor analyses.](https://github.com/rmera/gochem/wiki/Moment-tensor-analysis)
 
 [Geometry manipulation and QM input building.](https://github.com/rmera/gochem/wiki/Geometry-manipulations-and-QM-input-building)
 
@@ -85,7 +83,7 @@ A few practical examples of goChem's usage.
 
 # Disclaimer
 
-Copyright 2012 Raúl Mera Adasme.
+Copyright 2012-2020 Raúl Mera Adasme.
 
 The code in this wiki, is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
