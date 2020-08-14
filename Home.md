@@ -1,12 +1,8 @@
 ![chemistry gopher](https://raw.github.com/rmera/gochem/master/images/gopherweb.png) 
 
-goChem is an open source (LGPL2.1) library for chemistry, with some emphasis on computational biochemistry, written in the Go programing language. 
 
-The developer is Prof. Raúl Mera Adasme, from the University of Santiago de Chile (USACH).
+goChem is an open source library for chemistry, with some emphasis on computational biochemistry, written in the Go programing language. 
 
-Gochem contains contributions from Doc. Janne Pesonen. The superimposing function was implemented with help from  Prof. Verónica Jimenez C. (Universidad de Concepción, Chile). Advice from Prof. Dr. Dage Sundholm is gratefully acknowledged.
-
-_The developer dedicates his effort to the long life of the Ven. Khenpo Phuntzok Tenzin Rinpoche._
 
 # Current capabilities
 1.  Reads/writes PDB and XYZ files.
@@ -80,6 +76,16 @@ A few practical examples of goChem's usage.
 [Geometry manipulation and QM input building.](https://github.com/rmera/gochem/wiki/Geometry-manipulations-and-QM-input-building)
 
 [Aligning a given plane with the XY plane.](https://github.com/rmera/gochem/wiki/Plane)
+
+# Authors and ackowledgements
+
+The goChem developer is Prof. Raúl Mera Adasme, at University of Santiago de Chile (USACH).
+
+goChem contains contributions from Dr. Janne Pesonen (math for the Geometric Algebra rotations) Prof. Verónica Jimenez C. (superposition function).
+
+Helpful advice from Prof. Dage Sundholm is gratefully acknowledged.
+
+_The developer dedicates his effort to the long life of the Ven. Khenpo Phuntzok Tenzin Rinpoche._
 
 # Disclaimer
 
