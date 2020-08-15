@@ -48,7 +48,7 @@ can be superimposed.
 
 12.	Implements a JSON interface that allows easy communication of goChem
 	programs with Python scripts via UNIX pipes. This allows the use of
-        goChem for writing [PyMOL](www.pymol.org) plugins (see the [goPyMOL](https://github.com/rmera/gopymol)
+        goChem for writing [PyMOL](https://www.pymol.org) plugins (see the [goPyMOL](https://github.com/rmera/gopymol)
         repo).
 
 
