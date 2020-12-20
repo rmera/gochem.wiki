@@ -1,18 +1,18 @@
-#Introduction
+# Introduction
 
 This guide assumes you can program in the Go language. It's easy!
 Take the [Tour of go](http://tour.golang.org/), and 
 you will be pretty much ready to start. You can also go to [golang.org](http://www.golang.org) for more documentation. In this guide, Go "slang" words are written in _italics_.
 Names of gochem types and functions are written in **bold face**, at least the first time they are mentioned.
 
-##What is goChem?
+## What is goChem?
 
 goChem is a library for chemistry, especially computational 
 biochemistry, in go. It provides structures for handling atoms and 
 molecules, reading/writing some common formats (currently xyz, pdb, 
 xtc and dcd), functions for geometrical analysis and manipulation of molecules, and functions for interaction with several quantum chemistry programs.
 
-##Design goals
+## Design goals
 
 * Simplicity (of the code).
 * Readability.
@@ -60,9 +60,9 @@ may fail if a commit in gonum has changed the API from when we tested. Regarding
 a) We try to update to the latest gonum API as often as we can, which is not really so often.
 b) We provide a file called "other_info" that contains the hash of the commit objects for the needed gonum repos, which, given some git experience, should allow things to work (one can clone the needed repos and checkout the commits indicated in other_info).
 
-#Basic information
+# Basic information
 
-##A little Go reminder
+## A little Go reminder
 
 This reminder is not a replacement for taking the tour of Go, or reading documentation. It hopes to save you from having to go back to the documentation every second.  We do not explain Go here. We mostly give quick and dirty definitions, and rough equivalents in other programming languages for key Go concepts used in the rest of this guide. The defined concepts are in logical, rather than in alphabetic order.
 
@@ -82,10 +82,10 @@ In this case, A is said to be the _receiver_ of the method.
 interface, it is said that the object _implements_ the interface.  For instance, if you define an interface called Jumper which defines only the method Jump(), and then define a function that takes a Jumper interface as argument, it means that this function will accept any object that has a Jump() method.
 The function will not know anything about the object, except that it has a Jump() method.
 
-##goChem units
+## goChem units
 goChem uses Angstroms for distance and radians for angles.
 
-##The Core goChem packages
+## The Core goChem packages
 
 The goChem library consists of several packages, but two of them form the core of the library, which are used in basically every functionality.
 
@@ -103,7 +103,7 @@ Other packages for specific functions are available, such as the **qm** package 
 
 The library's core is one abstract type, the **chem.Atomer** _interface_, which, for a given molecule, stores information which is not expected to change easily (mostly, atomic data other than coordinates), and two concrete types: **v3.Matrix**, which stores coordinates, and **chem.Atom** wich stores information for a particular atom. The information stored in a **chem.Ref** interface is called the **Topology** of a molecule.
 
-###The **chem.Atomer** _interface_
+### The **chem.Atomer** _interface_
 The main object stored in a **chem.Atomer** is the non-geometrical atomic data for all the atoms in a molecule. **chem.Atomer** defines two functions: **Atom(i int)** which returns the **chem.Atom** object for the ith atom of the molecule and **Len()** which returns the number of atoms in the molecule. 
 
 A **chem.Atomer** is then merely a collection of **chem.Atoms**. When additional meta-data is needed, other interfaces such as **chem.AtomMultiCharger** which in addition to what Atomer can do allows to retrieve the charge and multiplicity of the molecule and **chem.Masser** which allows to obtain a vector with the masses of all atoms int he molecule.
@@ -113,7 +113,7 @@ A **chem.Atomer** is then merely a collection of **chem.Atoms**. When additional
 This concrete type, merely a go **struct**, stores non-coordinate data for one particular atom. The data includes the chemical symbol for the atom, the atom ID in the molecule, the ID of the sub-molecule it belongs, if any (i.e. the ID of the aminoacidic residue it belongs to if the molecule is a protein, or the equivalent for other polymers), among others.  
 
 
-###The **v3.Matrix** type
+### The **v3.Matrix** type
 This type that stores the coordinates of the atoms in a molecule. Unlike **chem.Atomer**  and like **chem.Atom**, it is a concrete type, not an interface. **v3.Matrix** is simply a 3xN matrix, where N is the number of cartesian points in the system (i.e. atoms in the molecule).
 
 As mentioned, **v3.Matrix** implements most of the interfaces defined in the [gonum/matrix](https://www.github.com/gonum/matrix) library for linear algebra, so it can be used with (at least most) functions of that library. **v3.Matrix** contains some specific methods not present in the gonum/matrix library which are useful for manipulations of atomic coordinates in 3D space.
@@ -122,7 +122,7 @@ Most functions in goChem require both a **v3.Matrix** and a **chem.Atomer** as p
 
 An additional type important in goChem is the **chem.Traj** _interface_. It represent a trajectory, or a collection of different geometries, or "frames" for the same molecule (for instance, the evolution in time of a molecule). As such, it can be taken to represent a collection of **v3.Matrix** objects. The main method of the **chem.Traj** _interface_ is the **Next** method, which allows to obtain the next frame (i.e. the next **v3.Matrix**)  of the trajectory.
 
-###The **chem.Molecule** type
+### The **chem.Molecule** type
 
 The most important concrete implementation of the **chem.Atomer** interface is the **chem.Molecule** type (which also implements **chem.AtomMultiCharger** and **chem.Masser**).
 This is the type that you will get when you use goChem to read a PDB or XYZ file. It describes a Molecule, including the coordinates and the atomic data.  
@@ -139,9 +139,9 @@ And you will have the coordinates (as a **v3.Matrix**) stored in the variable "c
 
 The **chem.Molecule** type contains also additional data: It contains the B-factor, or temperature factors for each state of a molecule (i.e. one B-factor set for each frame), if applicable (only PDB files contain B-factor information). 
 
-##Method implementation
+## Method implementation
 
-###Normal method operation
+### Normal method operation
 
 goChem aims to follow the style of the Go standard library and of the [gonum](https://www.github.com/gonum/matrix) set of libraries. For complex values (like atoms, coordinates and the like), the new value produced by the function is not returned, but instead is put in the _receiver_ or the method. This means that if we want to add two vectors A and B and put the result in the variable B we do NOT do the following:
 
@@ -155,7 +155,7 @@ Instead, we first prepare a C vector, and then do:
 
 This approach allow to use the same variable C for several different calculations, which allows less memory to be used, resulting in faster and less memory-demanding programs.
 
-###Exceptions: The method **Next**.
+### Exceptions: The method **Next**.
 
 The first exception to the previous rule is the method **Next** of the interface **chem.Traj**.
 
@@ -176,11 +176,11 @@ If we are not interested in the next frame of B, we can discard it by giving _ni
 ```go
  B.Next(nil)  //correct, the next frame will be discarded
 ```
-###Other exceptions
+### Other exceptions
 goChem methods that produce basic Go types, such as numbers (_float64_,_int_, etc), strings or similar, simply return their values, like the function **Len** just discussed. In addition, functions that produce a reference to an object instead of a copy may return the value, as a reference barely uses memory.
 
 
-#Learning by example: Basic goChem usage
+# Learning by example: Basic goChem usage
 All examples in this chapter can be downloaded, along with the data they need to operate, from the [examples_gochem](https://github.com/rmera/examples_gochem) repository.
 
 ##First example workflow
@@ -249,7 +249,7 @@ molecule.Coords[0].SetVecs(coords2transform,indexes)  //Now the coordinates for
 Note that the coordinates of the system are ```molecule.Coords[0]``` (or ```mol.Coords[0]``` in the main example). The ```0``` index means that we are taking the coordinates from the first state (frame) of the system.
 
 
-##Second example workflow
+## Second example workflow
 
 In the second example workflow we use a **chem.Atomer** interface to select atoms. Since everything except for the coordinates is stored in **chem.Atoms** objects, we can use **chem.Atomer** to decide which atoms we need to select (for instance, in order to use the **chem.SomeVecs** function to obtain their coordinates). In the following example we get the indexes for all Histidine residues in a PDB file.
 
@@ -294,7 +294,7 @@ func SelectResidue(mol chem.Atomer, residue string) []int {
 The SelectResidue  function takes a **chem.Atomer** interface and a residue name. It returns the ID of all residues with that name in the **chem.Atomer**. With this information, the function main calls the gochem function **chem.Molecules2Atoms** which takes a list of residue (aka molecule) indexes and returns the indexes of all the atoms belonging to those residues. These indexes can be used, for instance, as an argument to **SomeVecs** to obtain the coordinates of the atoms in the desired residues (first example workflow).
 
 
-##Third example workflow
+## Third example workflow
 
 In this example we deal with trajectories and the Go _interface_ to represent them, **chem.Traj**. 
 The **Traj** interface allows to treat different kinds of trajectories in the same way. In the following example, only one line of the code would have to change if we wanted to process a DCD trajectory or a multiPDB instead of an XTC file. The most important function, ProcessTraj, is completely independent of the trajectory format.
