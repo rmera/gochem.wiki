@@ -21,11 +21,10 @@ xtc and dcd), functions for geometrical analysis and manipulation of molecules, 
 * Easy to extend
 * Useful for computational biochemistry at a classical and QM levels.
 
-#Installation 
+# Installation 
 Assuming that you have installed Go, the installation of goChem is very simple. In addition to Go, you need to have the following installed:
 
 * Git.
-* Mercurial (only if you need Ramachandran plots).
 * The xdrfile library from the [GROMACS](http://www.gromacs.org) project, which is open-source and can be obtained [here](ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz) (only if you need to read XTC files).
 
 If you need xdrfile, make sure that the include files and the library itself are available to the compiler/linker.
