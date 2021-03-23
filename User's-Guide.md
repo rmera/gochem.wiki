@@ -82,7 +82,7 @@ interface, it is said that the object _implements_ the interface.  For instance,
 The function will not know anything about the object, except that it has a Jump() method.
 
 ## goChem units
-goChem uses Angstroms for distance and radians for angles.
+goChem uses Angstroms for distance, radians for angles and kcal/mol for energy.
 
 ## The Core goChem packages
 
@@ -164,7 +164,9 @@ As putting the information in the received would be senseless in this case, the 
 If we have a **chem.Traj** in a variable "B", and want to use **Next** to put the next frame in a variable "coords", we need to first build a **v3.Matrix** of size Nx3, where N is the number of atoms in the trajectory, put it in the variable "coords" and give it to Next() as a parameter. The matrix in the variable coords will be filled with the coordinates of the next frame in B.
 
 ```go
- B.Next(coords)  //correct, make sure that coords is of the right size. The variable coords now contains the coordinates of the current frame.
+ B.Next(coords)  //correct, 
+//make sure that coords is of the right size. The variable coords now 
+//contains the coordinates of the current frame.
 ```
 One might ask, how can we know the number of atoms in the trajectory? or, put in another way, how do we know which size should coord be?. The interface **chem.Traj** provides a method **Len** which returns precisely this value:
 ```go
@@ -182,7 +184,7 @@ goChem methods that produce basic Go types, such as numbers (_float64_,_int_, et
 # Learning by example: Basic goChem usage
 All examples in this chapter can be downloaded, along with the data they need to operate, from the [examples_gochem](https://github.com/rmera/examples_gochem) repository.
 
-##First example workflow
+## First example workflow
 
 The work made on a typical small goChem program could be summarized in the following steps:
 
