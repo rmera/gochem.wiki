@@ -58,10 +58,10 @@ goChem uses Angstroms for distance, radians for angles and kcal/mol for energy.
 The goChem library consists of several packages, but two of them form the core of the library, which are used in basically every functionality.
 
 ### The **v3** package.
- This package which takes care of the spacial coordinates of molecules and the math related to that. Basically, the v3 package implements one type: **v3.Matrix**. **v3.Matrix** describes a Nx3 matrix, used by goChem to store cartesian coordinates for N atoms. The **v3.Matrix** type implements most interfaces defined in [gonum/matrix](https://www.github.com/gonum/matrix), and the v3 package depends on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library.
+ This package which takes care of the spacial coordinates of molecules and the math related to that. Basically, the v3 package implements one type: **v3.Matrix**. **v3.Matrix** describes a Nx3 matrix, used by goChem to store Cartesian coordinates for N atoms. The **v3.Matrix** type implements most interfaces defined in [gonum/matrix](https://www.github.com/gonum/matrix), and the v3 package depends on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library.
 
 ### The **chem** package.
- This package contains the core functionality of the library which is not not directly dependend on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library. 
+ This package contains the core functionality of the library which is not directly dependent on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library. 
 The **chem** package contains types for atoms, molecules and trajectories as well as functions to manipulate them.
 
 Other packages for specific functions are available, such as the **traj** package for reading trajectory files, the **qm** package for interacting with quantum chemistry programs and the **plot** package to produce Ramachandran plots of proteins.
