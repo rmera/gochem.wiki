@@ -5,29 +5,31 @@ goChem is an open source library for chemistry, with some emphasis on computatio
 
 
 # Current capabilities
-1.  Reads/writes PDB and XYZ files.
+1.  Reads/writes PDB, GRO, and XYZ files.
 
-3.  Reads XTC and DCD trajectory files, both sequentially and concurrently.
+1.  Reads XTC, DCD trajectory files, both sequentially and concurrently.
 
-2.  Superimposes molecules (especially adequate for non-proteins since  
+1. Reads CDR (old AMBER format, used by pDynamo) trajectory files sequentially.
+
+1.  Superimposes molecules (especially adequate for non-proteins since  
 doesn't use sequence information). The user specifies what 
 atoms from each molecule are to be use for the superimposing transformation calculation. 
 Then all the atoms will be superimposed accordingly. This means that non-identical molecules
 can be superimposed.
 
-4.  Calculates RMSD between sets of coordinates.
+1.  Calculates RMSD between sets of coordinates.
 
-5.  Allows to select atoms and coordinates by using a go slice 
+1.  Allows to select atoms and coordinates by using a go slice 
        of indexes.
 
-6.  Allows to replace selected coordinates for a new set.
+1.  Allows to replace selected coordinates for a new set.
 
-7.  Calculates moment tensor and ellipsoid of inertia-related properties 
+1.  Calculates moment tensor and ellipsoid of inertia-related properties 
 
-8.  The Molecule object implements the sort.Interface interface, 
+1.  The Molecule object implements the sort.Interface interface, 
     so atoms can easily be sorted by b-factors.
 
-9.  Several Axis manipulation.         
+1.  Several Axis manipulation.         
 	+ Align a vector with the Z axis.
 	+ Rotate around the Z axis until the xy projection of a vector becomes 
 	the Y axis.
@@ -39,30 +41,38 @@ can be superimposed.
 	Clifford algebra is mathematically better behaving than Euler 
 	angles, which are not defined for certain rotations.*
 
-10.  Calculates and draws Ramachandran plots for an aminoacidic chain or a subset of it.
+1. Implements the LOVO algorithm to estimate most rigid atoms in a trajectory (10.1371/journal.pone.0119264)
 
-11.  Generates input for, runs and recovers results from QM calculations with
+1. Auto-detects bonds, and implements graph-based algorithms for their analysis.
+
+1. Obtains time-correlation functions.
+
+1.  Calculates and draws Ramachandran plots for an aminoacidic chain or a subset of it.
+
+1. Implement absolute-differences-histogram analysis functions (10.1021/acs.jpclett.9b02868)
+
+1. Implements several solvation-analysis functions, from simple cutoff-based analysis to RDF and 
+its generalization, the MDDF (10.1063/1.2426346)
+
+1.  Generates input for, runs and recovers results from QM calculations with
         Orca, NWChem, MOPAC and xtb (which must be obtained independently 
-        from their respective distributors). Interfacing gochem to other QM 
+        from their respective distributors). Interfacing goChem to other QM 
         codes is fairly simple.
 
-12.	Implements a JSON interface that allows easy communication of goChem
+1.	Implements a JSON interface that allows easy communication of goChem
 	programs with Python scripts via UNIX pipes. This allows the use of
         goChem for writing [PyMOL](https://www.pymol.org) plugins (see the [goPyMOL](https://github.com/rmera/gopymol)
         repo).
 
 
+
 # Installation
-After you have installed the Go toolchain and set up the environment variables ([instructions here](http://golang.org/doc/install)), you can install the basic goChem library by simply typing the following on a terminal:
+goChem uses [Go modules](https://go.dev/blog/using-go-modules), so you can use it in your program by simply 
+adding the relevant parts to the go.mod file and letting _go tidy_ take care of the installation.
 
-**go get github.com/rmera/gochem**
-
-If you want to install the other components of the library, a few more "go get" commands are needed.
-Take a look at the [user's guide](https://github.com/rmera/gochem/wiki/User's-Guide) for more info.
- 
 
 # Documentation
-The [User's guide](https://github.com/rmera/gochem/wiki/User's-Guide) is a work in progress, contains some explanations and examples.
+The [User's guide](https://github.com/rmera/gochem/wiki/User's-Guide) is a work in progress. It contains some explanations and examples.
 
 The types, functions, etc. of gochem can be found in the corresponding [GoDoc](http://godoc.org) page:
 
@@ -79,7 +89,7 @@ A few practical examples of goChem's usage.
 
 # Authors and ackowledgements
 
-The goChem developer is Prof. Raúl Mera Adasme, at University of Santiago de Chile (USACH).
+The goChem lead developer is Prof. Raúl Mera Adasme, at University of Tarapaca, Chile.
 
 goChem contains contributions from Dr. Janne Pesonen (math for the Geometric Algebra rotations) Prof. Verónica Jimenez C. (superposition function).
 
@@ -89,7 +99,7 @@ _The developer dedicates his effort to the long life of the Ven. Khenpo Phuntzok
 
 # Disclaimer
 
-Copyright 2012-2020 Raúl Mera Adasme.
+Copyright 2012-2024 Raúl Mera Adasme.
 
 The code in this wiki, is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
