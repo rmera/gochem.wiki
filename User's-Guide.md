@@ -22,42 +22,11 @@ xtc and dcd), functions for geometrical analysis and manipulation of molecules, 
 * Useful for computational biochemistry at a classical and QM levels.
 
 # Installation 
-Assuming that you have installed Go, the installation of goChem is very simple. In addition to Go, you need to have the following installed:
+goChem works with [Go Modules](https://go.dev/blog/using-go-modules), so you don't actually have to install anything.
+Simply add the relevant goChem modules to your program's go.mod file and issue the _go tidy_ command.
 
-* Git.
-* The xdrfile library from the [GROMACS](http://www.gromacs.org) project, which is open-source and can be obtained [here](ftp://ftp.gromacs.org/pub/contrib/xdrfile-1.1.1.tar.gz) (only if you need to read XTC files).
+If you need support for Gromacs' XTC trajectories, you will need the xdrfile library, which is open-source and can be obtained [here](https://ftp.gromacs.org/pub/contrib/). Make sure that the include files and the library itself are available to the compiler/linker.
 
-If you need xdrfile, make sure that the include files and the library itself are available to the compiler/linker.
-
-Having the needed software, the commands you need to issue to have the basic goChem installed in your machine is:
-
-**go get github.com/rmera/gochem**
-
-**go get github.com/rmera/gochem/v3**
-
-For interaction with QM packages, you need:
-
-**go get github.com/rmera/gochem/qm**
-
-In order to have support for Ramachandran plots:
-
-**go get github.com/rmera/gochem/chemplot**
-
-To read DCD trajectories:
-
-**go get github.com/rmera/gochem/dcd**
-
-Finally, to read XTC trajectories:
-
-**go get github.com/rmera/gochem/xtc**
-
-Remember that the xtc package requires the GROMACS xdrfile library.
-
-Note also that goChem depends on the gonum library. This library does not have a stable API currently, and 
-we do not vendor it for our library. Hence, the previous steps or the compilation/excecution of goChem programs
-may fail if a commit in gonum has changed the API from when we tested. Regarding this problem we do thwo things.
-a) We try to update to the latest gonum API as often as we can, which is not really so often.
-b) We provide a file called "other_info" that contains the hash of the commit objects for the needed gonum repos, which, given some git experience, should allow things to work (one can clone the needed repos and checkout the commits indicated in other_info).
 
 # Basic information
 
@@ -67,7 +36,7 @@ This reminder is not a replacement for taking the tour of Go, or reading documen
 
 * **Reference** A variable that does not have its own memory, but points to the same memory as another variable. This means that if A is a reference to B, A uses little additional memory, and every change in A will be reflected in B, and viceversa (see **Slice**).
 
-* **Slice**. A slice is an array of objects, all of the same type. Its contents can be altered, and its length can vary. You can obtain sub-slices of a slice. This sub-slices will be slices too, and any change in the sub-slice will be reflected in the original slice, and viceversa. Slices are equivalent to Python lists (except that all the elements must be of the same type).
+* **Slice**. A slice is an array of objects, all of the same type. Its contents can be altered, and its length can vary. You can obtain sub-slices of a slice. This sub-slices will be slices too, and any change in the sub-slice will be reflected in the original slice, and vice-versa. Slices are equivalent to Python lists (except that all the elements must be of the same type).
 
 * **Method**. Similar to in C++, Python, etc, a method is a function that is attached to a type.  If you have an object A of a type B, and type B has the method C, you can call the method C by doing:
 ```go
@@ -95,7 +64,7 @@ The goChem library consists of several packages, but two of them form the core o
  This package contains the core functionality of the library which is not not directly dependend on the [gonum/matrix/mat64](https://www.github.com/gonum/matrix/mat64) library. 
 The **chem** package contains types for atoms, molecules and trajectories as well as functions to manipulate them.
 
-Other packages for specific functions are available, such as the **qm** package for interacting with quantum chemistry programs and the **plot** package to produce Ramachandran plots of proteins.
+Other packages for specific functions are available, such as the **traj** package for reading trajectory files, the **qm** package for interacting with quantum chemistry programs and the **plot** package to produce Ramachandran plots of proteins.
 
 
 ## goChem basic types.
@@ -218,7 +187,7 @@ func One() {
 	vector.Sub(vector, at1)
 	vector.Unit(vector)
 	vector.Scale(pull_ammount, vector) //we started with an unit lenght bector and now multiply by the desired pull ammount
-	pulled.AddRow(pulled, vector)
+	pulled.AddVec(pulled, vector)
 	if err != nil {
 		panic(err.Error())
 	}
@@ -278,7 +247,7 @@ func Two() {
 
 //Uses a reference (mol) and a residue name (3-letter code) and returns a list with the ID of those residues in the molecule.
 func SelectResidue(mol chem.Atomer, residue string) []int {
-	selected_residues := []int{} //we still dont select anything, so empty slice
+	selected_residues := []int{} //we still don't select anything, so empty slice
 	prevmol := -1                //This is the index of the molecular ID of the last atom read (a meaningless negative number initially)
 	//it helps to make sure we process each molecule only once.
 	for j := 0; j < mol.Len(); j++ {
@@ -299,7 +268,7 @@ The SelectResidue  function takes a **chem.Atomer** interface and a residue name
 
 In this example we deal with trajectories and the Go _interface_ to represent them, **chem.Traj**. 
 The **Traj** interface allows to treat different kinds of trajectories in the same way. In the following example, only one line of the code would have to change if we wanted to process a DCD trajectory or a multiPDB instead of an XTC file. The most important function, ProcessTraj, is completely independent of the trajectory format.
-**Note: In addition to github/rmera/gochem, you need to import github.com/rmera/gochem/xtc in order to compile this example. The xdrfile library from GROMACS is also required**
+**Note: In addition to github/rmera/gochem, you need to import github.com/rmera/gochem/trajs in order to compile this example. The xdrfile library from GROMACS is also required**
 
 
 ```go
