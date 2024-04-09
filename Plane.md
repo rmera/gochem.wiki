@@ -4,42 +4,30 @@ The program rotates/translates the molecule in the XYZ file so the best plane pa
 
 
 ```go
-
 package main
 
 import (
 	"fmt"
 	"os"
 
-	"github.com/rmera/gochem"
-	"github.com/rmera/gochem/v3"
+	chem "github.com/rmera/gochem"
+	v3 "github.com/rmera/gochem/v3"
 	"github.com/rmera/scu"
 )
 
 //This program will align the best plane passing through a set of atoms in a molecule with the XY-plane.
 //Usage:
 func main() {
-	if len(os.Args) < 2 {
-		fmt.Printf("Usage:\n%s file.xyz [indexes.dat]\nindexes.dat is a file containing one single line, with all the atoms defining the plane separated by spaces. If it is not given, all the atoms of the molecule will be taken to define the plane.\n", os.Args[0])
-		os.Exit(1)
-	}
-	mol, err := chem.XYZFileRead(os.Args[1])
+	mol, err := chem.XYZFileRead("../FILES/test_plane.xyz")
 	if err != nil {
 		panic(err.Error())
 	}
 	var indexes []int
-	//if no file with indexes given, will just use all the atoms.
-	if len(os.Args) < 3 {
-		indexes = make([]int, mol.Len())
-		for k, _ := range indexes {
-			indexes[k] = k
-		}
-	} else {
-		indexes, err = scu.IndexFileParse(os.Args[2])
-		if err != nil {
-			panic(err.Error())
-		}
+	indexes, err = scu.IndexFileParse("../FILES/indexes") //we take the indexes from a file
+	if err != nil {
+		panic(err.Error())
 	}
+	//	}
 	some := v3.Zeros(len(indexes)) //will contain the atoms selected to define the plane.
 	some.SomeVecs(mol.Coords[0], indexes)
 	//for most rotation things it is good to have the molecule centered on its mean.
