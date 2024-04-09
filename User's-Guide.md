@@ -175,7 +175,7 @@ func One() {
 	pulled_atoms := []int{43, 41, 42, 40, 85, 86, 87} //indexes
 	pulling_vector := []int{40, 88}                   //The direction in which we pull is given by atoms 40 and 88 counting from 0
 	pull_ammount := 4.0                               //how much do we want to pull, in Angstroms
-	mol, err := chem.XYZFileRead("sample.xyz")
+	mol, err := chem.XYZFileRead("../FILES/sample.xyz")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -187,12 +187,12 @@ func One() {
 	vector.Sub(vector, at1)
 	vector.Unit(vector)
 	vector.Scale(pull_ammount, vector) //we started with an unit lenght bector and now multiply by the desired pull ammount
-	pulled.AddVec(pulled, vector)
+	pulled.AddRow(pulled, vector)
 	if err != nil {
 		panic(err.Error())
 	}
 	mol.Coords[0].SetVecs(pulled, pulled_atoms) //Now we put the pulled coordinates into the original molecule
-	chem.XYZFileWrite("sample_pulled.xyz", mol.Coords[0], mol)
+	chem.XYZFileWrite("../FILES/results/sample_pulled.xyz", mol.Coords[0], mol)
 }
 
 ```
@@ -226,7 +226,7 @@ In the second example workflow we use a **chem.Atomer** interface to select atom
 ```go
 
 func Two() {
-	mol, err := chem.PDBFileRead("2c9v.pdb", true)
+	mol, err := chem.PDBFileRead("../FILES/test.pdb", true)
 	if err != nil {
 		panic(err.Error())
 	}
@@ -247,11 +247,11 @@ func Two() {
 
 //Uses a reference (mol) and a residue name (3-letter code) and returns a list with the ID of those residues in the molecule.
 func SelectResidue(mol chem.Atomer, residue string) []int {
-	selected_residues := []int{} //we still don't select anything, so empty slice
+	selected_residues := []int{} //we still dont select anything, so empty slice
 	prevmol := -1                //This is the index of the molecular ID of the last atom read (a meaningless negative number initially)
 	//it helps to make sure we process each molecule only once.
 	for j := 0; j < mol.Len(); j++ {
-		if mol.Atom(j).MolID != prevmol && mol.Atom(j).Molname == residue {
+		if mol.Atom(j).MolID != prevmol && mol.Atom(j).MolName == residue {
 			selected_residues = append(selected_residues, mol.Atom(j).MolID) //if the residue match and we have not processed
 			//this residue before, we add it to the list.
 		}
@@ -273,7 +273,7 @@ The **Traj** interface allows to treat different kinds of trajectories in the sa
 
 ```go
 func Three() {
-	traj, err := xtc.New("test.xtc")
+	traj, err := xtc.New("../FILES/test.xtc")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -306,9 +306,8 @@ func ProcessTraj(traj chem.Traj) {
 func Distance(atom1, atom2 *v3.Matrix) float64 {
 	res := v3.Zeros(1)
 	res.Sub(atom1, atom2)
-	return res.Norm(0)
+	return res.Norm(2)
 }
-
 
 ```
 
