@@ -6,13 +6,14 @@ package main
 
 import (
 	"fmt"
-	"github.com/rmera/gochem"
-	"github.com/rmera/gochem/v3"
+
+	chem "github.com/rmera/gochem"
+	v3 "github.com/rmera/gochem/v3"
 )
 
 //A very basic analysis of the moment of inertia tensor.
 func main() {
-	mol, err := chem.XYZFileRead("../sample.xyz")
+	mol, err := chem.XYZFileRead("../FILES/BZ.xyz")
 	if err != nil {
 		panic(err.Error())
 	}
