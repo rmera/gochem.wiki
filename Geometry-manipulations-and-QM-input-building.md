@@ -1,31 +1,31 @@
 The Following program reads an XYZ file (hardcoded). It rotates a bunch of atoms about an axis defined by two more atoms. For simplicity, the rotated atoms and the ones defining the axis have been hardcoded in the program, so they have to be modified in the code for the system of interest.
 
-The program rotates the atoms by several angles (also hardcoded for simplicity), writing a new XYZ and preparing an ORCA single-point energy calculation for each angle of rotation. Note that in order to run the energy calculations you need the ORCA software version 3.0.X (4.0 in the development tree), which you can obtain from their developers [here](http://cec.mpg.de/forum/downloads.php). 
+The program rotates the atoms by several angles (also hardcoded for simplicity), writing a new XYZ and preparing an ORCA single-point energy calculation for each angle of rotation. Note that in order to run the energy calculations you need the ORCA software version 5.X, which you can obtain from their developers [here](https://orcaforum.kofo.mpg.de/). 
 
 Note that the calculation settings are defined once and used as many times as needed. In setting the inputs, it is possible to go with the defaults to a rather large degree. In this case we have made some changes, and  made the density functional explicit (the default is a revPBE/def2-SVP single-point calculation using the RI approximation and Grimme _et al._ [D3 dispersion correction](http://toc.uni-muenster.de/DFTD3/)). 
 
-The reference for the methods and the basis sets used in this example can be found in the [ORCA manual](http://www.mpibac.mpg.de/bac/logins/neese/description.php).
+The reference for the methods and the basis sets used in this example can be found in the ORCA Manual.
 
-Note: goChem can now also interact with the ab initio programs [Turbomole](http://www.cosmologic.com) and [NWChem](http://www.nwchem-sw.org), as with the semiempirical program [Mopac](http://openmopac.net/).
+Note: goChem can now also interact with the ab initio programs [Turbomole](http://www.cosmologic.com) and [NWChem](http://www.nwchem-sw.org), as with the semiempirical programs [xtb](https://github.com/grimme-lab/xtb) and [Mopac](http://openmopac.net/).
 
 
 
 ```go
-
 package main
 
 import (
 	"fmt"
 	"math"
+	"os"
 
-	"github.com/rmera/gochem"
+	chem "github.com/rmera/gochem"
 	"github.com/rmera/gochem/qm"
-	"github.com/rmera/gochem/v3"
+	v3 "github.com/rmera/gochem/v3"
 )
 
-//This is a throw-away mini program, so the data is hardcoded.
+// This is a throw-away mini program, so the data is hardcoded.
 func main() {
-	mol, err := chem.XYZFileRead("../sample.xyz")
+	mol, err := chem.XYZFileRead("../FILES/sample.xyz")
 	if err != nil {
 		panic(err.Error())
 	}
@@ -61,10 +61,16 @@ func main() {
 		mol.Coords[0].SetVecs(rotated, torotate_indexes)
 		orca.SetName(fmt.Sprintf("angle%1.1f", angle))
 		//We first write the QM input and then an XYZ witht he non optimized geometry.
+		oridir, err := os.Getwd()
+		if err != nil {
+			panic(err.Error())
+		}
+		os.Chdir("../FILES/results")
 		if err := orca.BuildInput(mol.Coords[0], mol, calc); err != nil {
 			panic(err.Error())
 		}
 		chem.XYZFileWrite(fmt.Sprintf("angle%1.1f.xyz", angle), mol.Coords[0], mol)
+		os.Chdir(oridir)
 	}
 }
 
